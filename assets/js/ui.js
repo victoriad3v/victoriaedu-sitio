@@ -145,11 +145,23 @@
     };
     var boton = botones[cta] !== undefined ? botones[cta] : botones.platica;
 
+    /* El logo depende del tema, no de la página: con el estilo sobrio la barra
+       es BLANCA y hay que usar la versión a color; sin él la barra es oscura y
+       va el PNG de siempre, que es la versión en blanco. Así, quitar
+       data-tema="sobrio" del <html> deja la página exactamente como estaba, y
+       las páginas que no migraron (admin, checkout, pago, confirmación) no se
+       enteran de nada. El pie sigue oscuro en los dos casos: ahí no se toca. */
+    function logoCabecera() {
+      return document.documentElement.getAttribute('data-tema') === 'sobrio'
+        ? 'assets/brand/victoriaedu_logo_light.svg'
+        : 'uploads/victoriaedu_logo_light.png';
+    }
+
     host.className = 'vic-navbar';
     host.innerHTML =
       '<nav class="vic-navbar__inner" aria-label="Principal">' +
         '<a class="vic-navbar__logo" href="index.html" aria-label="VictoriaEDU — inicio">' +
-          '<img src="uploads/victoriaedu_logo_light.png" alt="VictoriaEDU">' +
+          '<img src="' + logoCabecera() + '" alt="VictoriaEDU">' +
         '</a>' +
         '<div style="flex:1"></div>' +
         '<div class="vic-navbar__links" id="vicNavLinks">' + enlaces + boton + '</div>' +

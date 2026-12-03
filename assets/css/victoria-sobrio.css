@@ -1,0 +1,362 @@
+/* =====================================================================
+   VictoriaEDU · CAPA DE MIGRACION AL ESTILO SOBRIO
+   ---------------------------------------------------------------------
+   Pasa el sitio ACTUAL (victoria.css + victoria-marca.css, clases .vic-*)
+   al estilo sobrio (blanco, tipo Duolingo / Khan Academy) sin tocar su
+   HTML ni su JS. Se activa solo con <html data-tema="sobrio">.
+
+   Instalacion (detalle en references/migracion.md):
+     <html lang="es-MX" data-tema="sobrio">
+     ... victoria.css y victoria-marca.css como hoy ...
+     <link rel="stylesheet" href="assets/css/ve-tokens.css?v=27">
+     <link rel="stylesheet" href="assets/css/ve.css?v=27">
+     <link rel="stylesheet" href="assets/css/victoria-sobrio.css?v=27">
+     <script src="assets/js/ve.js?v=27" defer></script>
+
+   Mapa: secciones guinda (.vic-section--impacto, .vic-social) → blanco o
+   gris claro · reticula/marca de agua/divisores → fuera · .vic-card,
+   .vic-stat, .vic-paso, .vic-persona → borde fino sin sombra ·
+   .vic-btn--primary → boton solido que se hunde · .vic-eyebrow → rotulo
+   mono azul · cabecera blanca con logo a color · pie azul profundo.
+   ===================================================================== */
+
+html[data-tema="sobrio"] body { background: var(--ve-blanco); color: var(--ve-cuerpo); font-family: var(--ve-body); }
+html[data-tema="sobrio"] h1, html[data-tema="sobrio"] h2 { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] h3, html[data-tema="sobrio"] h4 { color: var(--ve-texto); }
+
+/* --- Fondos -------------------------------------------------------- */
+/* Lo oscuro/guinda pasa a blanco; las franjas grises quedan en gris muy claro */
+html[data-tema="sobrio"] .vic-section,
+html[data-tema="sobrio"] .vic-section--luz,
+html[data-tema="sobrio"] .vic-section--impacto { background: var(--ve-blanco) !important; color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-section--gris,
+html[data-tema="sobrio"] .vic-social,
+html[data-tema="sobrio"] .vic-catalogo,
+html[data-tema="sobrio"] section[style*="background"] { background: var(--ve-gris-fondo) !important; color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-section--impacto p,
+html[data-tema="sobrio"] .vic-paso p,
+html[data-tema="sobrio"] .vic-social p { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-section--impacto h1,
+html[data-tema="sobrio"] .vic-section--impacto h2,
+html[data-tema="sobrio"] .vic-section--impacto h3,
+html[data-tema="sobrio"] .vic-social h2,
+html[data-tema="sobrio"] section[style*="background"] h2 { color: var(--ve-azul-profundo) !important; }
+
+/* Adornos del estilo anterior: fuera */
+html[data-tema="sobrio"] .v-pattern,
+html[data-tema="sobrio"] .v-pattern-subtle,
+html[data-tema="sobrio"] .academic-grid,
+html[data-tema="sobrio"] .section-divider,
+html[data-tema="sobrio"] .vic-hero-deco,
+html[data-tema="sobrio"] .vic-blueprint::before,
+html[data-tema="sobrio"] .vic-blueprint::after,
+html[data-tema="sobrio"] .vic-lienzo::before,
+html[data-tema="sobrio"] .vic-lienzo::after { display: none !important; }
+
+/* --- Tipografia ---------------------------------------------------- */
+html[data-tema="sobrio"] .vic-h2 { font-family: var(--ve-display); font-weight: 800; letter-spacing: -.015em; color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-lead { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-eyebrow,
+html[data-tema="sobrio"] .vic-section--impacto .vic-eyebrow,
+html[data-tema="sobrio"] .vic-catalogo .vic-eyebrow { font-family: var(--ve-mono); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-hint, html[data-tema="sobrio"] .vic-muted { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-h2 em, html[data-tema="sobrio"] h1 em { font-style: normal; color: var(--ve-azul);
+  background-image: var(--ve-degradado); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* degradado azul→cian del cielo */
+
+/* --- Tarjetas: borde fino, sin sombra ------------------------------ */
+html[data-tema="sobrio"] .vic-card,
+html[data-tema="sobrio"] .vic-stat,
+html[data-tema="sobrio"] .vic-persona,
+html[data-tema="sobrio"] .vic-producto,
+html[data-tema="sobrio"] .vic-panel-claro,
+html[data-tema="sobrio"] .vic-paso {
+  background: var(--ve-blanco) !important; color: var(--ve-cuerpo);
+  border: 2px solid var(--ve-linea) !important; border-radius: var(--ve-radio); box-shadow: none !important;
+}
+html[data-tema="sobrio"] .vic-card--accent { border-top: 2px solid var(--ve-linea) !important; }
+html[data-tema="sobrio"] .vic-card--hoverable:hover,
+html[data-tema="sobrio"] .vic-persona:hover,
+html[data-tema="sobrio"] .vic-stat:hover { border-color: var(--ve-azul-claro) !important; box-shadow: var(--ve-sombra) !important; }
+html[data-tema="sobrio"] .vic-panel-claro h4 { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-section--impacto .vic-panel-claro li { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-stat__num { color: var(--ve-azul-profundo); font-weight: 800; }
+html[data-tema="sobrio"] .vic-stat__label { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-persona__nom { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-persona__mas { color: var(--ve-azul); }
+
+/* Pasos del metodo: numero en circulo azul suave; el ultimo, azul solido */
+html[data-tema="sobrio"] .vic-paso__num { font-family: var(--ve-display); font-weight: 800; color: var(--ve-azul); background: var(--ve-azul-suave); border: 0; }
+html[data-tema="sobrio"] .vic-paso:last-child { border-color: var(--ve-azul) !important; }
+html[data-tema="sobrio"] .vic-paso:last-child .vic-paso__num { background: var(--ve-azul); color: #fff; }
+html[data-tema="sobrio"] .vic-paso h3 { color: var(--ve-texto); }
+
+/* Barras, dona y grafica de cortes: azul plano */
+html[data-tema="sobrio"] .vic-bar { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-bar__track { background: var(--ve-gris-fondo); box-shadow: inset 0 0 0 1px var(--ve-linea); }
+html[data-tema="sobrio"] .vic-bar__fill { background: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-bar__fill--alert { background: var(--ve-rojo); }
+html[data-tema="sobrio"] .vic-donut__hole { background: var(--ve-blanco); }
+html[data-tema="sobrio"] .vic-chart__fill { background: var(--ve-azul) !important; }
+html[data-tema="sobrio"] .vic-chart__valor { color: var(--ve-texto); background: transparent !important; font-family: var(--ve-mono); }
+html[data-tema="sobrio"] .vic-chart__carrera { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-chart__escuela, html[data-tema="sobrio"] .vic-chart__eje, html[data-tema="sobrio"] .vic-chart__etq { color: var(--ve-tenue); }
+
+/* Etiquetas */
+html[data-tema="sobrio"] .vic-tag, html[data-tema="sobrio"] .vic-pill { background: var(--ve-azul-suave); color: var(--ve-azul); border: 0; }
+
+/* --- Botones: solidos que se hunden -------------------------------- */
+html[data-tema="sobrio"] .vic-btn { font-family: var(--ve-display); font-weight: 700; border-radius: var(--ve-radio-chico); transition: translate .12s, box-shadow .12s, filter .2s; }
+html[data-tema="sobrio"] .vic-btn:hover { transform: none; }
+html[data-tema="sobrio"] .vic-btn--primary { background: var(--ve-azul); border-color: var(--ve-azul); color: #fff; box-shadow: 0 4px 0 var(--ve-azul-hundido); }
+html[data-tema="sobrio"] .vic-btn--primary:hover { background: var(--ve-azul); border-color: var(--ve-azul); filter: brightness(1.08); }
+html[data-tema="sobrio"] .vic-btn--primary:active { translate: 0 4px; box-shadow: 0 0 0 var(--ve-azul-hundido); }
+html[data-tema="sobrio"] .vic-btn--secondary,
+html[data-tema="sobrio"] .vic-btn--ghost { background: var(--ve-blanco); color: var(--ve-azul); border: 2px solid var(--ve-linea); box-shadow: 0 4px 0 var(--ve-linea); }
+html[data-tema="sobrio"] .vic-btn--secondary:hover,
+html[data-tema="sobrio"] .vic-btn--ghost:hover { background: var(--ve-gris-fondo); color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-btn--secondary:active,
+html[data-tema="sobrio"] .vic-btn--ghost:active { translate: 0 4px; box-shadow: 0 0 0 var(--ve-linea); }
+
+/* --- Cabecera y pie (los inyecta ui.js) ---------------------------- */
+html[data-tema="sobrio"] .vic-navbar { background: rgba(255,255,255,.94) !important; backdrop-filter: blur(10px); border-bottom: 2px solid var(--ve-linea); box-shadow: none; }
+html[data-tema="sobrio"] .vic-navbar__links a,
+html[data-tema="sobrio"] .vic-nav-item__label { color: var(--ve-cuerpo); font-weight: 600; }
+html[data-tema="sobrio"] .vic-navbar__links a:hover { color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-nav-panel { background: var(--ve-blanco) !important; border: 2px solid var(--ve-linea); box-shadow: var(--ve-sombra-alta); }
+html[data-tema="sobrio"] .vic-nav-lista__tit { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-nav-lista__desc { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-footer { background: var(--ve-azul-profundo) !important; }
+
+/* --- Formularios --------------------------------------------------- */
+html[data-tema="sobrio"] input, html[data-tema="sobrio"] select, html[data-tema="sobrio"] textarea { border: 2px solid var(--ve-linea); border-radius: 12px; background: var(--ve-blanco); color: var(--ve-texto); }
+html[data-tema="sobrio"] input:focus, html[data-tema="sobrio"] select:focus, html[data-tema="sobrio"] textarea:focus { outline: none; border-color: var(--ve-azul); box-shadow: var(--ve-anillo); }
+
+/* --- Texto que era blanco "fijo" en las secciones oscuras ----------- */
+/* Las secciones guinda del sitio pintan muchos textos en blanco a mano.
+   Ahora esas secciones son claras: todo su texto pasa a los grises de cuerpo,
+   salvo botones, insignias y monogramas, que conservan su color. */
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"])
+  :is(p, span, div, blockquote, figcaption, li, em, small, label):not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma, .vic-tag, .vic-pill) { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"])
+  :is(h3, h4, strong, b, .vic-testimonio__nombre):not(.vic-btn *) { color: var(--ve-texto); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) blockquote em { color: var(--ve-azul); font-style: normal; }
+
+/* Tarjeta de vidrio del hero (diagnostico) y testimonios → tarjeta blanca */
+html[data-tema="sobrio"] .vic-glass,
+html[data-tema="sobrio"] .vic-testimonio {
+  background: var(--ve-blanco) !important; border: 1px solid var(--ve-linea) !important; box-shadow: var(--ve-sombra-alta) !important; backdrop-filter: none;
+}
+html[data-tema="sobrio"] .vic-glass [class*="tutor"], html[data-tema="sobrio"] .vic-glass > div:last-child { background: var(--ve-gris-fondo) !important; }
+html[data-tema="sobrio"] .vic-social__cita, html[data-tema="sobrio"] blockquote { border-left-color: var(--ve-azul) !important; }
+html[data-tema="sobrio"] .vic-rail__btn { background: var(--ve-blanco); border: 2px solid var(--ve-linea); color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-rail__dot { background: var(--ve-linea-fuerte); }
+html[data-tema="sobrio"] .vic-rail__dot.is-on { background: var(--ve-azul); }
+
+/* Logo: el sitio usa la version para fondo oscuro (texto blanco). Sobre blanco
+   se cambia por la oficial para fondo claro. Copia brand/victoriaedu_logo_light.svg
+   a assets/brand/ (la ruta es relativa a esta hoja). */
+html[data-tema="sobrio"] .vic-navbar__logo img { content: url("../brand/victoriaedu_logo_light.svg"); }
+
+/* Colores blancos escritos en linea en el HTML (style="color:#fff"): solo !important los vence */
+html[data-tema="sobrio"] section [style*="color:#fff"]:not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma),
+html[data-tema="sobrio"] section [style*="color: #fff"]:not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma),
+html[data-tema="sobrio"] section [style*="color:rgba(255,255,255"]:not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma) { color: var(--ve-texto) !important; }
+html[data-tema="sobrio"] section [style*="color:rgba(255,255,255"] { color: var(--ve-tenue) !important; }
+html[data-tema="sobrio"] .vic-social__enc h3, html[data-tema="sobrio"] .vic-social__enc p { color: var(--ve-azul-profundo) !important; }
+html[data-tema="sobrio"] .vic-social__enc p { color: var(--ve-cuerpo) !important; }
+/* Resplandores y degradados decorativos de las secciones que eran oscuras */
+html[data-tema="sobrio"] .vic-social::before, html[data-tema="sobrio"] .vic-social::after,
+html[data-tema="sobrio"] .vic-section--impacto::before, html[data-tema="sobrio"] .vic-section--impacto::after { display: none !important; }
+
+/* --- Cielo claro (hibrido 2026-12-03): detalles del spot en version de dia --- */
+/* Tarjeta protagonista (diagnostico) con canto de luz azul→cian y halo azul */
+html[data-tema="sobrio"] .vic-glass { box-shadow: var(--ve-halo) !important; }
+html[data-tema="sobrio"] .vic-glass { position: relative; isolation: isolate; }
+html[data-tema="sobrio"] .vic-glass::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--ve-giro), rgba(44,77,157,.85), rgba(62,123,239,.25) 25%, rgba(88,169,192,.9) 50%, rgba(62,123,239,.25) 75%, rgba(44,77,157,.85));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: ve-canto 9s linear infinite; }
+/* Barras de progreso con el degradado */
+html[data-tema="sobrio"] .vic-bar__fill:not(.vic-bar__fill--alert) { background: linear-gradient(90deg, var(--ve-azul), #3E7BEF 60%, var(--ve-cian)) !important; }
+/* Pie: noche con estrellas (agrega <canvas class="ve-estrellas"> como primer hijo del pie si se quiere titilar) */
+html[data-tema="sobrio"] .vic-footer { background: radial-gradient(90% 140% at 80% 0%, #1B3266, var(--ve-azul-profundo) 45%, #0B1736) !important; }
+html[data-tema="sobrio"] .vic-footer { position: relative; isolation: isolate; overflow: hidden; }
+html[data-tema="sobrio"] .vic-footer .ve-estrellas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* =====================================================================
+   AJUSTES DE ESTE SITIO — NO VIENEN EN LA SKILL
+   ---------------------------------------------------------------------
+   Todo lo de arriba es la capa tal cual la entrega la skill victoriaedu-web.
+   De aqui para abajo van los remiendos que pidio ESTE sitio al pasarlo
+   completo: migracion.md avisaba que tienda, /platica, /ipn y /aciertos-ipn
+   no se habian probado, y en efecto cada una traia su propio bloque oscuro
+   con texto blanco que la capa no conocia.
+
+   Si algun dia la skill se actualiza, se vuelve a copiar victoria-sobrio.css
+   y se pega este bloque al final otra vez. Vale la pena subirlo a la skill.
+   Revisado en Chromium a 1280 y 375 px el 2026-12-03.
+   ===================================================================== */
+
+/* --- 1. Cabecera ---------------------------------------------------- */
+/* El boton azul del menu: la regla de los enlaces de la barra le ganaba al
+   color del boton y el texto salia gris sobre azul. */
+html[data-tema="sobrio"] .vic-navbar__links a.vic-btn--primary { color: #fff; }
+/* La hamburguesa (solo en celular) era blanca sobre la barra, ahora blanca. */
+html[data-tema="sobrio"] .vic-navbar__toggle { color: var(--ve-azul); border-color: var(--ve-linea-fuerte); }
+
+/* --- 2. Tienda: catalogo y tarjeta de producto ---------------------- */
+/* El catalogo era una seccion noche con resplandores y las tarjetas eran de
+   cristal sobre ese oscuro. Pasan a seccion clara + tarjeta blanca. */
+html[data-tema="sobrio"] .vic-catalogo::before { display: none !important; }
+html[data-tema="sobrio"] .vic-catalogo h2,
+html[data-tema="sobrio"] .vic-catalogo h3 { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-catalogo .vic-eyebrow { color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-catalogo > .vic-container > p { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-producto--horizontal {
+  background: var(--ve-blanco); border: 2px solid var(--ve-linea);
+  box-shadow: var(--ve-sombra-alta); backdrop-filter: none; -webkit-backdrop-filter: none;
+  color: var(--ve-cuerpo);
+}
+html[data-tema="sobrio"] .vic-producto--horizontal h3,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio__num,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__link { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__meta,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio__nota,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio__lista,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-lista-check li,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio--proximo .vic-precio__num { color: var(--ve-cuerpo); }
+/* La palomita volvia al cian porque el verde no se veia sobre oscuro; sobre
+   blanco el verde institucional si se lee. */
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-lista-check li::before { color: var(--ve-verde); }
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__pie { border-top-color: var(--ve-linea); }
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__img { background: var(--ve-gris-fondo); }
+
+/* --- 3. /aciertos-ipn: la caja del puntaje -------------------------- */
+html[data-tema="sobrio"] .vic-puntaje { background: var(--ve-gris-fondo); border: 2px solid var(--ve-linea); }
+html[data-tema="sobrio"] .vic-puntaje__campo label { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-puntaje__entrada { background: var(--ve-blanco); border-color: var(--ve-linea-fuerte); }
+html[data-tema="sobrio"] .vic-puntaje__entrada:focus-within { background: var(--ve-blanco); border-color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-puntaje__entrada input { color: var(--ve-texto); }
+
+/* --- 4. Blog: la llamada del final del articulo --------------------- */
+html[data-tema="sobrio"] .vic-cta-articulo {
+  background: var(--ve-gris-fondo); border: 2px solid var(--ve-linea); color: var(--ve-cuerpo);
+}
+html[data-tema="sobrio"] .vic-cta-articulo h3 { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-cta-articulo p { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-cta-articulo__pie { color: var(--ve-tenue); }
+
+/* --- 5. /platica: piezas propias de esa pagina ---------------------- */
+html[data-tema="sobrio"] .platica-fecha { background: var(--ve-gris-fondo); border-color: var(--ve-linea); }
+html[data-tema="sobrio"] .platica-fecha__eyebrow,
+html[data-tema="sobrio"] .platica-fecha__nota { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .platica-fecha__dia { color: var(--ve-texto); }
+html[data-tema="sobrio"] .platica-fecha__dia s { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .platica-fecha__hora { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .platica-rail-nav button {
+  background: var(--ve-blanco); border-color: var(--ve-linea-fuerte); color: var(--ve-azul);
+}
+html[data-tema="sobrio"] #careerList .career-option {
+  background: var(--ve-blanco); border-color: var(--ve-linea-fuerte); color: var(--ve-texto);
+}
+html[data-tema="sobrio"] #careerList .career-option:hover,
+html[data-tema="sobrio"] #careerList .career-option:focus-visible { background: var(--ve-azul-suave); border-color: var(--ve-azul); }
+html[data-tema="sobrio"] #careerList .career-option::after { color: var(--ve-azul); }
+
+/* --- 6. 404 --------------------------------------------------------- */
+/* La pagina entera era noche. El fondo (ejes, fragmentos y cuadricula) esta
+   dibujado con blancos al 16 %: sobre claro no se ve, asi que se apaga, igual
+   que la capa apaga el resto de la decoracion del estilo anterior. */
+html[data-tema="sobrio"] .v404-body { background: var(--ve-blanco); }
+html[data-tema="sobrio"] .v404 { background: var(--ve-blanco); }
+html[data-tema="sobrio"] .v404__fondo { display: none !important; }
+html[data-tema="sobrio"] .v404__eyebrow { color: var(--ve-azul); }
+html[data-tema="sobrio"] .v404__titulo { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .v404__desc { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .v404__ayuda { color: var(--ve-azul); }
+html[data-tema="sobrio"] .v404__ayuda:hover { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .v404__panel { background-color: var(--ve-gris-fondo); }
+
+/* --- 7. Piezas .ve-* dentro de las secciones que eran oscuras -------- */
+/* La regla de "texto que era blanco" pinta TODOS los span/div/li de esas
+   secciones con el gris de cuerpo, y le gana por especificidad a las piezas
+   .ve-* (las tarjetas de Vico en el hero), que traen sus propios colores.
+   Por eso van colgadas de .ve-app: con esa clase de mas, ganan.
+   Medido en Chromium: sin esto, la insignia "En vivo" salia gris, no verde. */
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-app__titulo { color: var(--ve-texto); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-etiqueta { color: var(--ve-azul); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-etiqueta--vivo { color: var(--ve-verde); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-barra { color: var(--ve-texto); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-barra__num { color: var(--ve-tenue); }
+
+/* --- 8. Ultimos detalles encontrados revisando pagina por pagina ----- */
+/* Monograma del testimonio: era blanco translucido sobre la banda oscura. */
+html[data-tema="sobrio"] .vic-social .vic-monograma { background: var(--ve-azul); border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Ultimo paso del metodo (tienda, /ipn, simulacro): lleva el guinda escrito en
+   linea en el HTML, y a un style en linea solo lo vence !important. Queda del
+   azul solido, que es como la capa marca el ultimo paso. */
+html[data-tema="sobrio"] .vic-paso__num[style*="--vic-burdeos"] { background: var(--ve-azul) !important; color: #fff !important; }
+/* Chips de "lo que incluye" (simulacro). */
+html[data-tema="sobrio"] .vic-incluye__chip { background: var(--ve-azul); color: #fff; }
+html[data-tema="sobrio"] .vic-incluye__chip--ia { background: var(--ve-azul-profundo); }
+/* El chip vive en una seccion que era oscura y la regla general de esas
+   secciones le ganaba el color del texto. La clase repetida es a proposito:
+   es la forma mas corta de pesar mas sin amarrarse al HTML de alrededor. */
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .vic-incluye__chip.vic-incluye__chip { color: #fff; }
+/* "de 140" junto al campo de aciertos. */
+html[data-tema="sobrio"] .vic-puntaje__entrada span { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-puntaje__entrada input::placeholder { color: var(--ve-linea-fuerte); }
+/* El 404 gigante: era blanco calido sobre la pagina noche. Es decorativo
+   (aria-hidden) y conserva sus cortes en diagonal. */
+html[data-tema="sobrio"] .v404__num { color: var(--ve-azul); }
+
+/* --- 9. Alto automatico en las imagenes de las piezas .ve-* ---------- */
+/* ve.css les fija el ANCHO pero no el alto, asi que el height del HTML se
+   aplicaba tal cual y la ilustracion salia estirada. Con height:auto la
+   proporcion la manda el archivo, no el atributo. */
+html[data-tema="sobrio"] .ve-fila__arte img,
+html[data-tema="sobrio"] .ve-presenta__vico { height: auto; }
+
+/* --- 10. El desplegable que se salia por la derecha ------------------ */
+/* El panel simple (el de "IPN") nace pegado a la IZQUIERDA de su boton y mide
+   320 px, asi que al estar el boton en la mitad derecha de la barra se salia
+   de la pantalla: aunque esta oculto, un elemento absoluto si cuenta para el
+   ancho del documento, y eso daba scroll de lado (3 px ya antes de esta capa,
+   5 px con el borde de 2 px que pone). Anclado a la derecha de su boton, cabe.  */
+html[data-tema="sobrio"] .vic-nav-item:not(.vic-nav-item--mega) > .vic-nav-panel { left: auto; right: 0; }
+
+/* --- 11. Logo del pie ----------------------------------------------- */
+/* El pie monta el logo a color y sobre el azul de noche casi no se lee.
+   Es lo que dice trampas.md: en el pie, el logo que sea, en blanco. */
+html[data-tema="sobrio"] .vic-footer img[src*="victoriaedu_logo"] { filter: brightness(0) invert(1); }
+
+/* --- 12. El menu de celular ----------------------------------------- */
+/* Bajo 860 px, .vic-navbar__links deja de ser una fila y se vuelve un panel
+   que cae de la barra, con fondo #210A0F escrito a mano. La capa ya pintaba
+   sus enlaces en gris oscuro, asi que el menu quedaba gris sobre negro: no se
+   leia nada. El panel pasa a blanco, igual que la cabecera. */
+@media (max-width: 860px) {
+  html[data-tema="sobrio"] .vic-navbar__links {
+    background: var(--ve-blanco) !important;
+    border-bottom: 2px solid var(--ve-linea);
+  }
+  html[data-tema="sobrio"] .vic-navbar__links > a,
+  html[data-tema="sobrio"] .vic-nav-item__label { border-bottom-color: var(--ve-linea); }
+  html[data-tema="sobrio"] .vic-navbar__links > a[aria-current="page"] { color: var(--ve-azul); }
+}
+
+/* --- 13. Numeros que van DENTRO de la barra de la grafica ----------- */
+/* El sitio ya los pintaba en blanco con .vic-chart__valor--dentro, pero la
+   regla de la capa para .vic-chart__valor pesa mas y los dejaba en azul casi
+   negro sobre la barra azul. Los de fuera de la barra si van oscuros. */
+html[data-tema="sobrio"] .vic-chart__valor--dentro { color: #fff; }
+
+/* --- 14. Cabecera y pie de platica-standalone.html ------------------ */
+/* Ese archivo suelto (el que se manda por correo) no puede cargar ui.js, asi
+   que lleva su propia cabecera y pie minimos, definidos dentro de platica.html
+   y en noche. Con el estilo sobrio el resto de la pagina es blanca, asi que
+   la cabecera va blanca y el pie azul profundo, como el del sitio. */
+html[data-tema="sobrio"] .platica-chrome { background: var(--ve-blanco); border-bottom: 2px solid var(--ve-linea); }
+html[data-tema="sobrio"] .platica-chrome__logo img { filter: none; }
+html[data-tema="sobrio"] .platica-chrome__nota { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .platica-foot { background: var(--ve-azul-profundo); border-top: 0; color: rgba(255,255,255,.62); }

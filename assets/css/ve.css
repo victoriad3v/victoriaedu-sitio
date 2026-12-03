@@ -1,0 +1,303 @@
+/* =====================================================================
+   VictoriaEDU · web SOBRIA · COMPONENTES  (prefijo .ve-)
+   ---------------------------------------------------------------------
+   Requiere ve-tokens.css antes. Principios (Duolingo / Khan Academy):
+   blanco, mucho aire, un color fuerte, bordes finos en vez de sombras,
+   botones solidos que "se hunden", la mascota como protagonista y
+   movimiento minimo. Del spot cielo: detalles de dia (estrellitas, orbitas, canto de luz).
+   ===================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+.ve, .ve * { box-sizing: border-box; }
+body.ve { margin: 0; background: var(--ve-blanco); color: var(--ve-cuerpo); font: 400 1rem/1.65 var(--ve-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.ve img { max-width: 100%; height: auto; }
+.ve a { color: var(--ve-azul); }
+.ve ::selection { background: var(--ve-azul-suave); color: var(--ve-azul-profundo); }
+.ve :focus-visible { outline: 3px solid rgba(44,77,157,.45); outline-offset: 3px; border-radius: 8px; }
+
+.ve-contenedor { width: min(100% - 2.5rem, var(--ve-ancho)); margin-inline: auto; }
+.ve-seccion { padding-block: var(--ve-seccion); }
+.ve-seccion--gris { background: var(--ve-gris-fondo); }
+.ve-centro { text-align: center; }
+.ve-centro .ve-lead { margin-inline: auto; }
+.ve-saltar { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1rem; border-radius: 10px; background: var(--ve-azul); color: #fff !important; }
+.ve-saltar:focus { top: 1rem; }
+
+/* ------------------------------------------------------------------ */
+/* Texto                                                               */
+/* ------------------------------------------------------------------ */
+.ve-hero-titulo { margin: 0; font: 800 var(--ve-t-hero)/1.08 var(--ve-display); color: var(--ve-azul-profundo); letter-spacing: -.02em; text-wrap: balance; }
+.ve-h2 { margin: 0 0 1rem; font: 800 var(--ve-t-h2)/1.12 var(--ve-display); color: var(--ve-azul-profundo); letter-spacing: -.015em; text-wrap: balance; }
+.ve-h3 { margin: 0 0 .4rem; font: 700 var(--ve-t-h3)/1.25 var(--ve-display); color: var(--ve-texto); }
+.ve-lead { max-width: 38rem; margin: 0; font-size: var(--ve-t-lead); line-height: 1.6; color: var(--ve-cuerpo); text-wrap: pretty; }
+/* Palabra destacada: degradado azul→cian del cielo, sin brillo animado. Una por titulo. */
+.ve-acento { background-image: var(--ve-degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }  /* azul → cian, del spot cielo */
+/* Rotulo de seccion: "03 · El método Victoria" */
+.ve-rotulo { display: inline-flex; align-items: center; gap: .55em; margin-bottom: 1rem; font: 700 .75rem/1.3 var(--ve-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ve-azul); }
+.ve-rotulo::before { content: ""; width: 1.4rem; height: 2px; border-radius: 2px; background: var(--ve-cian); }
+.ve-centro .ve-rotulo::before { display: none; }
+.ve-nota { display: block; margin-top: .75rem; font-size: .88rem; color: var(--ve-tenue); }
+
+/* ------------------------------------------------------------------ */
+/* Botones (estilo Duolingo: solido con borde inferior que se hunde)   */
+/* ------------------------------------------------------------------ */
+.ve-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 3.25rem; padding: 0 1.6rem; border-radius: var(--ve-radio-chico); border: 2px solid transparent; cursor: pointer;
+  font: 700 1rem/1 var(--ve-display); letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+  background: var(--ve-azul); color: #fff !important; box-shadow: 0 4px 0 var(--ve-azul-hundido);
+  transition: translate .12s, box-shadow .12s, background .2s, filter .2s;
+}
+.ve-boton:hover { filter: brightness(1.08); }
+.ve-boton:active { translate: 0 4px; box-shadow: 0 0 0 var(--ve-azul-hundido); }
+.ve-boton--sec { background: var(--ve-blanco); color: var(--ve-azul) !important; border-color: var(--ve-linea); box-shadow: 0 4px 0 var(--ve-linea); }
+.ve-boton--sec:hover { filter: none; background: var(--ve-gris-fondo); }
+.ve-boton--sec:active { box-shadow: 0 0 0 var(--ve-linea); }
+.ve-boton--chico { min-height: 2.6rem; padding: 0 1.1rem; font-size: .92rem; box-shadow: 0 3px 0 var(--ve-azul-hundido); }
+.ve-boton--sec.ve-boton--chico { box-shadow: 0 3px 0 var(--ve-linea); }
+.ve-boton--ancho { width: 100%; }
+.ve-boton svg { width: 1.15em; height: 1.15em; flex: none; }
+.ve-botones { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.ve-botones--pila { flex-direction: column; max-width: 22rem; }
+
+/* ------------------------------------------------------------------ */
+/* Tarjetas (borde fino, sin sombra; al pasar el raton se marca)        */
+/* ------------------------------------------------------------------ */
+.ve-tarjeta { position: relative; background: var(--ve-blanco); border: 2px solid var(--ve-linea); border-radius: var(--ve-radio); padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); color: var(--ve-cuerpo); }
+.ve-tarjeta p { margin: 0; }
+.ve-tarjeta--hover { transition: border-color .2s, translate .2s var(--ve-salida), box-shadow .2s; }
+.ve-tarjeta--hover:hover { border-color: var(--ve-azul-claro); translate: 0 -3px; box-shadow: var(--ve-sombra); }
+a.ve-tarjeta { display: block; text-decoration: none; }
+/* Tarjeta-enlace con flecha (como las de "Family / Teacher" de Khan) */
+.ve-tarjeta--flecha { display: flex !important; align-items: center; justify-content: space-between; gap: 1rem; }
+.ve-tarjeta--flecha::after { content: "›"; font: 400 1.8rem/1 var(--ve-display); color: var(--ve-azul); }
+/* Interfaz de la plataforma redibujada (diagnostico, chat): tarjeta con sombra suave */
+.ve-app { position: relative; background: var(--ve-blanco); border: 1px solid var(--ve-linea); border-radius: var(--ve-radio); box-shadow: var(--ve-halo); padding: 1.5rem; }
+.ve-app__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.ve-app__titulo { font: 700 1rem/1.2 var(--ve-display); color: var(--ve-texto); }
+
+.ve-icono { width: 3rem; height: 3rem; display: grid; place-items: center; margin-bottom: 1rem; border-radius: 14px; background: var(--ve-azul-suave); color: var(--ve-azul); }
+.ve-icono svg { width: 1.45rem; height: 1.45rem; }
+
+/* Etiquetas */
+.ve-etiqueta { display: inline-flex; align-items: center; gap: .4em; padding: .3rem .7rem; border-radius: 999px; font: 700 .72rem/1 var(--ve-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--ve-azul-suave); color: var(--ve-azul); }
+.ve-etiqueta--vivo { background: var(--ve-verde-suave); color: var(--ve-verde); }
+.ve-etiqueta--vivo::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; animation: ve-late 1.6s ease-in-out infinite; }
+@keyframes ve-late { 50% { opacity: .3; } }
+
+/* Pastillas de materias (como "Explore our courses" de Khan) */
+.ve-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.ve-chip { display: inline-flex; align-items: center; gap: .6rem; min-height: 3.1rem; padding: 0 1.3rem; border: 2px solid var(--ve-linea); border-radius: 999px; background: var(--ve-blanco); font: 600 1rem var(--ve-body); color: var(--ve-texto); text-decoration: none; transition: border-color .2s, background .2s; }
+.ve-chip:hover { border-color: var(--ve-azul-claro); background: var(--ve-azul-suave); }
+.ve-chip b { font: 700 .95rem var(--ve-mono); color: var(--ve-azul); }
+
+/* ------------------------------------------------------------------ */
+/* Datos                                                               */
+/* ------------------------------------------------------------------ */
+.ve-barras { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.ve-barra { display: grid; grid-template-columns: 6rem 1fr 3rem; align-items: center; gap: .8rem; font-size: .92rem; color: var(--ve-texto); }
+.ve-barra__pista { height: .6rem; border-radius: 999px; background: var(--ve-gris-fondo); box-shadow: inset 0 0 0 1px var(--ve-linea); overflow: hidden; }
+.ve-barra__relleno { display: block; height: 100%; width: calc(var(--v) * 1%); border-radius: inherit; background: linear-gradient(90deg, var(--ve-azul), #3E7BEF 60%, var(--ve-cian)); transform-origin: left; scale: 0 1; transition: scale 1s var(--ve-salida) .2s; }
+.es-visible .ve-barra__relleno, .ve-barras.es-visible .ve-barra__relleno { scale: 1 1; }
+.ve-barra--baja .ve-barra__relleno { background: var(--ve-rojo); }
+.ve-barra__num { font: 700 .85rem var(--ve-mono); text-align: right; color: var(--ve-tenue); }
+
+/* Franja de cifras (como la de Khan) */
+.ve-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; text-align: center; }
+.ve-cifra__num { display: block; font: 800 clamp(2.2rem, 1.7rem + 1.8vw, 3.2rem)/1 var(--ve-display); color: var(--ve-azul-profundo); letter-spacing: -.02em; }
+.ve-cifra__txt { display: block; margin-top: .5rem; font-size: .95rem; color: var(--ve-cuerpo); }
+
+/* ------------------------------------------------------------------ */
+/* Zigzag: texto + ilustracion alternando (Duolingo)                   */
+/* ------------------------------------------------------------------ */
+.ve-zigzag { display: grid; gap: clamp(4rem, 3rem + 4vw, 7rem); }
+.ve-fila { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+.ve-fila:nth-child(even) > :first-child { order: 2; }
+.ve-fila__arte { display: grid; place-items: center; }
+.ve-fila__arte img { width: min(100%, 420px); border-radius: var(--ve-radio); }
+@media (max-width: 820px) {
+  .ve-fila { grid-template-columns: 1fr; text-align: center; }
+  .ve-fila:nth-child(even) > :first-child { order: 0; }
+  .ve-fila .ve-lead { margin-inline: auto; }
+  .ve-fila .ve-rotulo::before { display: none; }
+}
+
+/* Dos columnas generica */
+.ve-dos { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+@media (max-width: 900px) { .ve-dos { grid-template-columns: 1fr; } }
+.ve-rejilla { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+
+/* ------------------------------------------------------------------ */
+/* Metodo: pasos numerados                                             */
+/* ------------------------------------------------------------------ */
+.ve-pasos { position: relative; display: grid; gap: 1.25rem; grid-template-columns: repeat(5, 1fr); margin: 3rem 0 0; padding: 0; list-style: none; counter-reset: paso; }
+.ve-pasos::before { content: ""; position: absolute; left: 4%; right: 4%; top: 2.8rem; border-top: 2px dashed rgba(44,77,157,.22); z-index: -1; }  /* el camino punteado del cielo */
+@media (max-width: 1000px) { .ve-pasos::before { display: none; } }
+.ve-paso { position: relative; padding: 1.5rem 1.25rem; border: 2px solid var(--ve-linea); border-radius: var(--ve-radio); background: var(--ve-blanco); }
+.ve-paso::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: 1rem; border-radius: 50%; font: 800 1.1rem var(--ve-display); background: var(--ve-azul-suave); color: var(--ve-azul); }
+.ve-paso:last-child { border-color: var(--ve-azul); }
+.ve-paso:last-child::before { background: var(--ve-azul); color: #fff; }
+.ve-paso h3 { margin: 0 0 .35rem; font: 700 1.08rem/1.25 var(--ve-display); color: var(--ve-texto); }
+.ve-paso p { margin: 0; font-size: .93rem; }
+@media (max-width: 1000px) { .ve-pasos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .ve-pasos { grid-template-columns: 1fr; } }
+
+/* Cita */
+.ve-cita { max-width: 46rem; margin: 0 auto; font: 500 clamp(1.3rem, 1.1rem + .9vw, 1.75rem)/1.4 var(--ve-display); color: var(--ve-azul-profundo); text-align: center; text-wrap: balance; }
+.ve-cita footer { margin-top: 1rem; font: 500 .9rem var(--ve-body); color: var(--ve-tenue); }
+
+/* Personas */
+.ve-persona img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: var(--ve-radio-chico); margin-bottom: 1rem; display: block; }
+.ve-persona__nom { display: block; font: 700 1.1rem var(--ve-display); color: var(--ve-texto); }
+.ve-persona__rol { display: block; font-size: .9rem; color: var(--ve-tenue); }
+
+/* Lista con palomitas */
+.ve-lista { display: grid; gap: .7rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.ve-lista li { display: flex; gap: .7rem; align-items: flex-start; }
+.ve-lista li::before { content: ""; flex: none; width: 1.35rem; height: 1.35rem; margin-top: .15rem; border-radius: 50%; background: var(--ve-azul-suave) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C4D9D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center / 70% no-repeat; }
+
+/* ------------------------------------------------------------------ */
+/* Vico                                                                */
+/* ------------------------------------------------------------------ */
+.ve-vico { display: block; filter: drop-shadow(0 18px 24px rgba(34,58,116,.18)); }
+.ve-vico--flota { animation: ve-flota 6s ease-in-out infinite; }
+@keyframes ve-flota { 50% { translate: 0 -10px; } }
+.ve-avatar { width: 2.6rem; height: 2.6rem; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--ve-azul-suave); box-shadow: 0 0 0 2px var(--ve-blanco), 0 0 0 4px var(--ve-azul-suave); }
+.ve-avatar img { width: 104%; margin-top: 8%; }
+
+/* Chat */
+.ve-chat { display: grid; gap: 1rem; }
+.ve-msj { max-width: 88%; padding: .9rem 1.1rem; border-radius: 18px; font-size: .95rem; line-height: 1.5; }
+.ve-msj--yo { justify-self: end; background: var(--ve-azul); color: #fff; border-bottom-right-radius: 6px; }
+.ve-msj--vico { display: flex; gap: .8rem; align-items: flex-start; background: var(--ve-gris-fondo); color: var(--ve-texto); border-bottom-left-radius: 6px; }
+.ve-mate { font-family: "Times New Roman", serif; font-size: 1.08em; }
+.ve-mate i { font-style: italic; }
+.ve-ok { color: var(--ve-verde); font-weight: 700; }
+
+/* ------------------------------------------------------------------ */
+/* Cielo claro: los detalles del spot "cielo" en version de dia        */
+/* Todos respetan --ve-cielo (0 = sin adornos, 1 = normal).             */
+/* ------------------------------------------------------------------ */
+/* Estrellitas azules muy tenues, fijas detras de toda la pagina (ve.js) */
+.ve-firmamento { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--ve-cielo); }
+.ve-firmamento canvas { width: 100%; height: 100%; display: block; }
+/* Luz azul suave arriba del hero (el "centro" del cielo, de dia) */
+.ve-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--ve-cielo);
+  background: radial-gradient(60% 55% at 78% 30%, rgba(62,123,239,.10), transparent 70%), radial-gradient(40% 40% at 10% 90%, rgba(88,169,192,.08), transparent 70%); }
+/* Orbita: aro fino con un punto que la recorre. Tamaño --r, vuelta --vuelta, punto --punto */
+.ve-orbita { position: absolute; z-index: -1; pointer-events: none; width: calc(var(--r, 300px) * 2); aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(44,77,157,.13); opacity: var(--ve-cielo); animation: ve-girar var(--vuelta, 60s) linear infinite; }
+.ve-orbita::after { content: ""; position: absolute; top: 50%; left: -5px; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%;
+  background: var(--punto, var(--ve-azul)); box-shadow: 0 0 10px var(--punto, var(--ve-azul)); }
+.ve-orbita--punteada { border-style: dashed; border-color: rgba(44,77,157,.18); }
+@keyframes ve-girar { to { rotate: 360deg; } }
+/* Estrella de 4 puntas: decoracion chica (nunca icono) */
+.ve-estrella4 { position: absolute; z-index: -1; pointer-events: none; width: var(--t, 22px); aspect-ratio: 1; background: var(--c, var(--ve-azul)); opacity: calc(var(--ve-cielo) * .55);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0 -50 C3 -8 8 -3 50 0 C8 3 3 8 0 50 C-3 8 -8 3 -50 0 C-8 -3 -3 -8 0 -50 Z'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0 -50 C3 -8 8 -3 50 0 C8 3 3 8 0 50 C-3 8 -8 3 -50 0 C-8 -3 -3 -8 0 -50 Z'/></svg>") center / contain no-repeat;
+  animation: ve-titila 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes ve-titila { 50% { scale: .7; opacity: calc(var(--ve-cielo) * .3); } }
+/* Luna y planeta de dia */
+.ve-luna { position: absolute; z-index: -1; pointer-events: none; opacity: calc(var(--ve-cielo) * .9); }
+.ve-planeta { position: absolute; z-index: -1; pointer-events: none; opacity: var(--ve-cielo); }
+/* Seccion con adornos: le da contexto de posicion */
+.ve-con-cielo { position: relative; isolation: isolate; overflow: clip; }
+
+/* Canto de luz (borde azul→cian) en las piezas protagonistas. --gira lo hace girar lento. */
+@property --ve-giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ve-canto { position: relative; isolation: isolate; border-color: transparent !important; }
+.ve-canto::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--ve-giro), rgba(44,77,157,.85), rgba(62,123,239,.25) 25%, rgba(88,169,192,.9) 50%, rgba(62,123,239,.25) 75%, rgba(44,77,157,.85));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.ve-canto--gira::before { animation: ve-canto 9s linear infinite; }
+@keyframes ve-canto { to { --ve-giro: 360deg; } }
+
+/* Halo detras de Vico o de una pieza */
+.ve-halo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: -1; pointer-events: none; width: var(--t, 420px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(62,123,239,.20), rgba(88,169,192,.08) 45%, transparent 70%); opacity: var(--ve-cielo); }
+/* Destello de marca: una franja fina a -18° que cruza una vez al aparecer */
+.ve-destello { position: relative; isolation: isolate; }
+.ve-destello::after { content: ""; position: absolute; left: 50%; top: 52%; width: 180%; height: 6px; z-index: -1; pointer-events: none; border-radius: 6px;
+  translate: -50% -50%; rotate: -18deg; scale: .2 1; opacity: 0; filter: blur(2px);
+  background: linear-gradient(90deg, transparent, rgba(62,123,239,.55) 45%, rgba(88,169,192,.8) 50%, rgba(62,123,239,.55) 55%, transparent); }
+.ve-destello.es-visible::after { animation: ve-destello 1.4s var(--ve-salida) .25s; }
+@keyframes ve-destello { 0% { scale: .2 1; opacity: 0; } 30% { opacity: 1; } 100% { scale: 1.3 1; opacity: 0; } }
+
+/* "Te presento a Vico": mismo estilo que el resto (blanco + cielo claro) */
+.ve-presenta { text-align: center; }
+.ve-presenta__cabeza { width: fit-content; margin-inline: auto; }
+.ve-presenta__vico { display: block; width: clamp(140px, 15vw, 200px); margin: 0 auto 1.25rem; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 10px 30px rgba(62,123,239,.35)); }
+
+/* ------------------------------------------------------------------ */
+/* Cabecera, hero y pie                                                */
+/* ------------------------------------------------------------------ */
+.ve-cabecera { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 2px solid transparent; transition: border-color .2s; }
+.ve-cabecera.con-linea { border-bottom-color: var(--ve-linea); }
+.ve-cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; }
+.ve-logo { display: inline-flex; align-items: center; }
+.ve-logo img { height: 3rem; width: auto; }  /* logo oficial para fondo claro (victoriaedu_logo_light.svg) */
+.ve-menu { display: flex; align-items: center; gap: clamp(1rem, .5rem + 1.4vw, 1.9rem); margin: 0; padding: 0; list-style: none; }
+.ve-menu a:not(.ve-boton) { color: var(--ve-cuerpo); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.ve-menu a:not(.ve-boton):hover { color: var(--ve-azul); }
+@media (max-width: 860px) { .ve-menu li:not(:last-child) { display: none; } }
+
+.ve-hero { padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(4rem, 3rem + 5vw, 7rem); }
+.ve-hero__arte { position: relative; display: grid; place-items: center; min-height: 420px; }
+.ve-hero__vico { position: relative; z-index: 1; width: clamp(200px, 22vw, 290px); translate: 8% 0; }
+.ve-hero__app { position: absolute; z-index: 2; width: min(300px, 70%); }
+.ve-hero__app--1 { right: -2%; top: 50%; }   /* a la altura del pecho: la cara de Vico queda libre */
+.ve-hero__app--2 { left: -6%; top: 10%; width: min(250px, 60%); }
+.ve-hero__disco { position: absolute; inset: 8% 10%; border-radius: 50%; background: var(--ve-azul-suave); z-index: 0; }
+.ve-hero__disco { background: radial-gradient(circle at 40% 35%, #F1F5FD, var(--ve-azul-suave) 70%); }
+.ve-hero__disco::after { content: ""; position: absolute; inset: -9%; border-radius: 50%; border: 2px dashed rgba(44,77,157,.2); animation: ve-girar 80s linear infinite; }
+/* Busto vivo de Vico (js/vico-busto.js); el circulo azul claro va dentro del SVG */
+.ve-busto { position: relative; z-index: 1; width: clamp(280px, 30vw, 420px); aspect-ratio: 250 / 276; }
+.ve-busto > svg, .ve-busto > img { display: block; width: 100%; height: 100%; overflow: visible; }
+/* tarjetas: el consejo arriba a la izquierda (junto a la cresta), el diagnostico abajo a la derecha (sobre la orilla del circulo) */
+@media (min-width: 601px) {
+  .ve-hero__arte--busto .ve-hero__app--2 { left: -10%; top: 4%; width: min(230px, 52%); }
+  .ve-hero__arte--busto .ve-hero__app--1 { right: -8%; top: auto; bottom: -4%; width: min(270px, 62%); }
+}
+.ve-hero__cifras { display: flex; flex-wrap: wrap; gap: 2.25rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 2px solid var(--ve-linea); }
+.ve-hero__cifras b { display: block; font: 800 1.7rem/1 var(--ve-display); color: var(--ve-azul-profundo); }
+.ve-hero__cifras span { font-size: .88rem; color: var(--ve-tenue); }
+@media (max-width: 900px) { .ve-hero__arte { min-height: 380px; margin-top: 1rem; } }
+
+.ve-pie { position: relative; isolation: isolate; overflow: hidden; padding-block: 3.5rem 2.5rem; background: radial-gradient(90% 140% at 80% 0%, #1B3266, var(--ve-azul-profundo) 45%, #0B1736); color: rgba(255,255,255,.75); font-size: .92rem; }
+.ve-pie .ve-estrellas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.ve-pie a { color: rgba(255,255,255,.85); text-decoration: none; }
+.ve-pie a:hover { color: #fff; }
+.ve-pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+.ve-pie ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+.ve-pie__tit { margin: 0 0 .8rem; font: 700 .75rem var(--ve-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.ve-pie .ve-logo img { height: 3.6rem; filter: brightness(0) invert(1); }  /* logo en blanco sobre el azul del pie */
+
+/* ------------------------------------------------------------------ */
+/* Aparicion al hacer scroll: solo sube y aparece (sin desenfoque)      */
+/* ------------------------------------------------------------------ */
+[data-revela] { opacity: 0; translate: 0 18px; transition: opacity var(--ve-dur) var(--ve-salida), translate var(--ve-dur) var(--ve-salida); transition-delay: calc(var(--retraso, 0) * 80ms); }
+[data-revela].es-visible { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ve *, .ve *::before, .ve *::after { animation: none !important; transition: none !important; }
+  [data-revela] { opacity: 1; translate: 0 0; }
+  .ve-barra__relleno { scale: 1 1; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Celular: Vico arriba y una sola tarjeta debajo; chat a todo lo ancho */
+/* ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+  .ve-hero__arte { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+  .ve-hero__disco { inset: 0 8% auto; aspect-ratio: 1; }
+  .ve-hero__vico { width: 190px; translate: 0 0; }
+  .ve-hero__app { position: relative; inset: auto; width: 100%; margin-top: -1.5rem; }
+  .ve-hero__app--2 { display: none; }
+  .ve-app { padding: 1rem; }
+  .ve-msj { max-width: 100%; }
+  .ve-msj--vico .ve-avatar { display: none; }
+  .ve-luna, .ve-planeta, .ve-orbita { display: none; }
+}
