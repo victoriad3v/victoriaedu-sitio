@@ -24,6 +24,7 @@
    Eventos que emite hoy:
      examen_gratis_clic     → alguien salió a la plataforma a presentar el examen
      comprar_clic           → alguien salió a la plataforma a comprar
+     login_clic             → un alumno ya inscrito se fue al campus a entrar
      lead_enviado           → alguien dejó su correo en una lista de espera
      examen_gratis_cerrado  → tocó el botón del examen mientras está cerrado
      comprar_cerrado        → tocó el botón de compra mientras está cerrado

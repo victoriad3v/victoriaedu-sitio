@@ -145,6 +145,21 @@
     };
     var boton = botones[cta] !== undefined ? botones[cta] : botones.platica;
 
+    /* Entrar al campus. Va en TODAS las páginas y no depende del `cta`: el
+       alumno que ya pagó no viene a convertir, viene a entrar a su curso, y
+       hasta ahora no tenía por dónde.
+
+       Secundario a propósito: el botón sólido de la barra es el CTA que mueve
+       el negocio y no debe competir con este. Mismo par que el hero, blanco
+       con borde al lado del azul sólido.
+
+       Lleva .vic-navbar__cta porque esa clase es solo el interruptor de
+       escritorio/celular (no trae estilo), y así aparece una vez en cada
+       lugar igual que el CTA. */
+    var botonLogin =
+      '<a class="vic-btn vic-btn--secondary vic-btn--md vic-navbar__cta vic-navbar__login" ' +
+        'data-plataforma="login" data-metrica="login_clic" data-metrica-lugar="navbar">Iniciar sesión</a>';
+
     /* El logo depende del tema, no de la página: con el estilo sobrio la barra
        es BLANCA y hay que usar la versión a color; sin él la barra es oscura y
        va el PNG de siempre, que es la versión en blanco. Así, quitar
@@ -164,7 +179,8 @@
           '<img src="' + logoCabecera() + '" alt="VictoriaEDU">' +
         '</a>' +
         '<div style="flex:1"></div>' +
-        '<div class="vic-navbar__links" id="vicNavLinks">' + enlaces + boton + '</div>' +
+        '<div class="vic-navbar__links" id="vicNavLinks">' + enlaces + botonLogin + boton + '</div>' +
+        botonLogin +
         boton +
         '<button class="vic-navbar__toggle" type="button" aria-expanded="false" aria-controls="vicNavLinks" aria-label="Abrir menú">☰</button>' +
       '</nav>';
@@ -371,8 +387,10 @@
     return p.ambientes[ambientePlataforma()];
   }
 
-  function urlPlataforma(ruta, params) {
-    var url = plataformaActual().base.replace(/\/+$/, '') + ruta;
+  /* `base` es opcional y casi nunca se pasa: solo el login la usa, para
+     saltarse el ambiente (ver urlLogin). Sin ella se comporta como siempre. */
+  function urlPlataforma(ruta, params, base) {
+    var url = (base || plataformaActual().base).replace(/\/+$/, '') + ruta;
     var query = new URLSearchParams(params || {}).toString();
     return query ? url + '?' + query : url;
   }
@@ -385,6 +403,24 @@
     return urlPlataforma(p.rutas.gratis + p.examenGratis, {
       origen: 'landing-examen-gratis',
     });
+  }
+
+  /* Entrada de quien YA es alumno. Va al login del campus, que es la única
+     pantalla —junto con /registro— que la plataforma muestra sin sesión:
+     cualquier otra ruta rebota ahí. No se le pasa `next=` porque nunca se
+     implementó del lado de la plataforma (ver nota de urlComprar).
+
+     ÚNICO CTA QUE NO RESPETA EL AMBIENTE: siempre manda al campus de
+     producción, aunque la landing se esté viendo en localhost o en un preview.
+     El ambiente existe para que un preview no meta alumnos de prueba en la
+     base real, y eso aplica al examen y a la compra, que ESCRIBEN. Entrar no
+     escribe nada, y las cuentas de los alumnos solo existen en el campus: con
+     la regla general, un alumno que entrara por un preview acabaría en
+     dev-edu, donde su cuenta no existe. El dominio sigue saliendo de
+     config.js, no escrito a mano. */
+  function urlLogin() {
+    var p = C.plataforma;
+    return urlPlataforma(p.rutas.login, { origen: 'landing-login' }, p.ambientes.produccion.base);
   }
 
   /* Precio sin " MXN", para etiquetas de botón. Sale del catálogo, nunca
@@ -487,6 +523,15 @@
     document.querySelectorAll('[data-plataforma]').forEach(function (a) {
       if (a.dataset.plataformaListo) return;
       a.dataset.plataformaListo = '1';
+
+      /* El login NO pasa por el cierre: esas banderas apagan el examen y la
+         compra, que son flujos a medio terminar. La pantalla de entrada existe
+         en los dos ambientes desde siempre, y a un alumno que ya pagó no se le
+         puede decir "todavía no abre". */
+      if (a.getAttribute('data-plataforma') === 'login') {
+        a.href = urlLogin();
+        return;
+      }
 
       var cual = a.getAttribute('data-plataforma') === 'comprar' ? 'comprar' : 'examen';
 
@@ -950,6 +995,7 @@
     urlPlataforma: urlPlataforma,
     urlExamenGratis: urlExamenGratis,
     urlComprar: urlComprar,
+    urlLogin: urlLogin,
     ambientePlataforma: ambientePlataforma,
     plataformaAbierta: plataformaAbierta,
     precioCorto: precioCorto,
