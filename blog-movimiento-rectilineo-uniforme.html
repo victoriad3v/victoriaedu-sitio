@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-tema="sobrio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/victoria.css?v=26">
 <link rel="stylesheet" href="assets/css/victoria-marca.css?v=26">
+<!-- Estilo sobrio (capa de migracion, skill victoriaedu-web). Va DESPUES de
+     victoria.css y victoria-marca.css, y solo actua con data-tema="sobrio" en
+     <html>: quitar ese atributo regresa la pagina al estilo anterior. -->
+<link rel="stylesheet" href="assets/css/ve-tokens.css?v=27">
+<link rel="stylesheet" href="assets/css/ve.css?v=27">
+<link rel="stylesheet" href="assets/css/victoria-sobrio.css?v=27">
+<script src="assets/js/ve.js?v=27" defer></script>
 
 <!-- Datos estructurados. El Article da la ficha del texto; el FAQPage puede
      salir como resultado enriquecido, y es legítimo porque la página SÍ trae
@@ -98,6 +105,8 @@
 </script>
 </head>
 <body>
+<!-- Estrellitas azules muy tenues, fijas detras de toda la pagina (las pinta ve.js). -->
+<div class="ve-firmamento" aria-hidden="true"><canvas></canvas></div>
 
 <header data-vic-header data-cta="platica"></header>
 

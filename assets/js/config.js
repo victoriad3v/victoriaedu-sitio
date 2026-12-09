@@ -173,7 +173,12 @@ window.CONFIG = {
   plataforma: {
     /* Los únicos hosts que hablan con la plataforma de producción. Todo lo
        demás cae en dev, que es el default seguro: un preview pegándole a
-       producción mete alumnos de prueba en la base real. */
+       producción mete alumnos de prueba en la base real.
+
+       EXCEPCIÓN: el botón "Iniciar sesión" (VicUI.urlLogin) ignora esto y
+       siempre manda al campus de producción. Lo de arriba protege a los
+       flujos que ESCRIBEN —examen y compra—; entrar no escribe nada, y las
+       cuentas de los alumnos solo existen en el campus. */
     hostsProduccion: ['victoriaedu.com.mx', 'www.victoriaedu.com.mx'],
 
     ambientes: {

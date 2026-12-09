@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-174 -174 348 348" width="348" height="348" role="img" aria-hidden="true">
+  <!-- Planeta azul con orbita y luna chica (Planeta() de piezas.tsx). r = 58. La lunita gira con SMIL: funciona dentro de <img>. -->
+  <defs>
+    <radialGradient id="cuerpo" cx="35%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#9FE3FF"/>
+      <stop offset="0.4" stop-color="#2FA6E6"/>
+      <stop offset="1" stop-color="#0B2F86"/>
+    </radialGradient>
+    <filter id="brillo" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feFlood flood-color="#2FA6E6" flood-opacity=".6"/>
+      <feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle r="139" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+  <circle r="58" fill="url(#cuerpo)" filter="url(#brillo)"/>
+  <path d="M-52 -11.6 Q0 2.9 52 -14.5" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+  <path d="M-46.4 20.3 Q0 31.9 49.3 17.4" stroke="rgba(10,40,120,.35)" stroke-width="5.8" fill="none"/>
+  <g>
+    <circle cx="139" cy="0" r="9.3" fill="#fff"/>
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="42s" repeatCount="indefinite"/>
+  </g>
+</svg>

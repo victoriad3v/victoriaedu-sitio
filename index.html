@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-tema="sobrio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,15 +11,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/victoria.css?v=26">
 <link rel="stylesheet" href="assets/css/victoria-marca.css?v=26">
+<!-- Estilo sobrio (capa de migracion, skill victoriaedu-web). Va DESPUES de
+     victoria.css y victoria-marca.css, y solo actua con data-tema="sobrio" en
+     <html>: quitar ese atributo regresa la pagina al estilo anterior. -->
+<link rel="stylesheet" href="assets/css/ve-tokens.css?v=27">
+<link rel="stylesheet" href="assets/css/ve.css?v=27">
+<link rel="stylesheet" href="assets/css/victoria-sobrio.css?v=27">
+<script src="assets/js/ve.js?v=27" defer></script>
+<!-- Solo la home: le da vida al busto de Vico del hero. -->
+<script src="assets/js/vico-busto.js?v=27" defer></script>
 </head>
 <body>
+<!-- Estrellitas azules muy tenues, fijas detras de toda la pagina (las pinta ve.js). -->
+<div class="ve-firmamento" aria-hidden="true"><canvas></canvas></div>
 
 <header data-vic-header data-cta="platica"></header>
 
 <!-- ================= HERO =================
      Tres cosas en la primera pantalla: qué es, para quién y cómo contactar.
      La bajada tenía 121 palabras y nadie las leía; ahora son 22. -->
-<section class="vic-section--impacto vic-blueprint" style="overflow:hidden">
+<section class="vic-section--impacto vic-blueprint ve-con-cielo" style="overflow:hidden">
 
   <!-- Decoración del hero. Puramente visual: fragmentos de la V, la ruta
        editorial que va del titular al panel de diagnóstico, y tres nodos que
@@ -70,11 +81,20 @@
     <span class="vic-hero-deco__nodo vic-hero-deco__nodo--3 vic-hero-deco__nodo--fin" style="left:57.8%;top:73.7%"></span>
   </div>
 
+  <!-- Cielo de dia: luz azul suave, dos orbitas lentas, la luna y dos estrellas.
+       Todo va DETRAS del contenido (z-index -1) y desaparece en celular. -->
+  <div class="ve-aurora" aria-hidden="true"></div>
+  <span class="ve-orbita" style="--r:420px;--vuelta:90s;right:-120px;top:50%;margin-top:-420px" aria-hidden="true"></span>
+  <span class="ve-orbita ve-orbita--punteada" style="--r:560px;--vuelta:140s;--punto:var(--ve-cian);right:-260px;top:50%;margin-top:-560px;animation-direction:reverse" aria-hidden="true"></span>
+  <img class="ve-luna" src="assets/cielo/luna.svg" alt="" aria-hidden="true" style="width:72px;right:4%;top:12%">
+  <span class="ve-estrella4" style="left:46%;top:14%" aria-hidden="true"></span>
+  <span class="ve-estrella4" style="--t:13px;--c:var(--ve-cian);--d:1.5s;left:4%;top:78%" aria-hidden="true"></span>
+
   <div class="vic-container" style="padding-top:88px;padding-bottom:96px">
     <div class="vic-hero-grid">
       <div>
         <div class="vic-pill" style="margin-bottom:26px">Admisión IPN 2027 · Plática gratis por Zoom</div>
-        <h1 style="font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0 0 24px">Tu próxima victoria empieza aquí.</h1>
+        <h1 style="font-size:clamp(40px,4.6vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0 0 24px">Tu próxima <em>victoria</em> empieza aquí.</h1>
         <p style="font-size:20px;line-height:1.5;margin:0 0 32px;max-width:44ch">Te preparamos para el examen de admisión del Poli con profesores que ya lo pasaron. Empieza por la plática gratuita: te explicamos la ruta completa sin costo.</p>
         <div class="vic-row">
           <a class="vic-btn vic-btn--primary vic-btn--lg" href="platica.html" data-metrica="platica_clic" data-metrica-lugar="hero">Aparta tu lugar gratis</a>
@@ -97,31 +117,26 @@
         </div>
       </div>
 
-      <!-- Tarjeta de diagnóstico: enseña el producto sin describirlo -->
-      <div class="vic-glass" data-reveal>
-        <div class="vic-spread" style="padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.14)">
-          <div style="font-family:var(--vic-font-display);font-size:17px;font-weight:700;color:#fff">Diagnóstico de admisión</div>
-          <div style="display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7FE3B6">
-            <span class="vic-dot"></span>En vivo
-          </div>
+      <!-- Vico es el protagonista del hero: busto en reposo (respira, parpadea, te
+           sigue con la mirada y reacciona al clic; sin JS se queda quieto) y la
+           plataforma flotando a los costados. Las tarjetas van a la altura del
+           pecho y fuera de la cara, a proposito. Sustituye a la tarjeta de vidrio
+           del diagnostico: dice lo mismo, pero con Vico adelante. -->
+      <div class="ve-hero__arte ve-hero__arte--busto" data-revela="2">
+        <div class="ve-busto" data-vico-busto="assets/vico/busto.svg"><img src="assets/vico/busto.svg" alt="Vico, el tutor IA de VictoriaEDU" width="500" height="552"></div>
+        <div class="ve-app ve-canto ve-hero__app ve-hero__app--1">
+          <div class="ve-app__cabeza"><span class="ve-app__titulo">Tu diagnóstico</span><span class="ve-etiqueta ve-etiqueta--vivo">En vivo</span></div>
+          <ul class="ve-barras">
+            <li class="ve-barra"><span>Álgebra</span><span class="ve-barra__pista"><span class="ve-barra__relleno" style="--v:78"></span></span><span class="ve-barra__num">78%</span></li>
+            <li class="ve-barra ve-barra--baja"><span>Física</span><span class="ve-barra__pista"><span class="ve-barra__relleno" style="--v:46"></span></span><span class="ve-barra__num">46%</span></li>
+            <li class="ve-barra"><span>Verbal</span><span class="ve-barra__pista"><span class="ve-barra__relleno" style="--v:85"></span></span><span class="ve-barra__num">85%</span></li>
+          </ul>
         </div>
-        <div class="vic-donut-row">
-          <div class="vic-donut">
-            <div class="vic-donut__hole"></div>
-            <div style="position:relative;text-align:center">
-              <strong style="display:block;font-family:var(--vic-font-display);font-size:34px;line-height:1;color:#fff">94</strong>
-              <span style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)">de 140</span>
-            </div>
+        <div class="ve-app ve-hero__app ve-hero__app--2" style="padding:1rem 1.1rem">
+          <div style="display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;line-height:1.45">
+            <span class="ve-avatar"><img src="assets/vico/cabeza.svg" alt=""></span>
+            <span><b style="color:var(--ve-texto)">Empieza por Física.</b><br>Cinemática y leyes de Newton valen 18 reactivos.</span>
           </div>
-          <div class="vic-stack" style="gap:11px">
-            <div class="vic-bar" style="color:rgba(255,255,255,.62)"><span>Álgebra</span><span class="vic-bar__track"><i class="vic-bar__fill" data-grow="78"></i></span><span>78%</span></div>
-            <div class="vic-bar" style="color:rgba(255,255,255,.62)"><span>Física</span><span class="vic-bar__track"><i class="vic-bar__fill vic-bar__fill--alert" data-grow="46"></i></span><span>46%</span></div>
-            <div class="vic-bar" style="color:rgba(255,255,255,.62)"><span>Química</span><span class="vic-bar__track"><i class="vic-bar__fill" data-grow="69"></i></span><span>69%</span></div>
-            <div class="vic-bar" style="color:rgba(255,255,255,.62)"><span>Verbal</span><span class="vic-bar__track"><i class="vic-bar__fill" data-grow="85"></i></span><span>85%</span></div>
-          </div>
-        </div>
-        <div style="border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px;font-size:13px;line-height:1.55;color:rgba(255,255,255,.72);background:rgba(44,77,157,.18)">
-          <strong style="color:#fff">El tutor IA sugiere:</strong> empezar por Física — cinemática y leyes de Newton valen 18 reactivos.
         </div>
       </div>
     </div>
@@ -146,40 +161,53 @@
       <p class="vic-lead" style="margin:0">Enseñanza humana donde importa el criterio. IA donde importa la constancia.</p>
     </div>
 
-    <div class="vic-grid vic-grid--4" data-reveal>
-      <!-- Las ilustraciones ocupan .benefit-media, el hueco que ya estaba
-           reservado para ellas.
+    <!-- Zigzag (patrón Duolingo): texto de un lado, ilustración del otro, y se
+         alternan fila con fila. Antes eran cuatro tarjetas en rejilla; se cambió
+         para darle aire y que cada idea se lea sola.
 
-           FONDO BLANCO A PROPÓSITO: el arte tiene canal alfa y se dibujó
-           contra blanco, así que sobre cualquier otro color los bordes
-           muestran dientes de sierra. La nota larga está en victoria-marca.css.
+         Son las MISMAS ilustraciones de siempre (assets/brand/beneficios), que ya
+         están hechas contra fondo blanco. El texto largo sigue entrando por
+         "Conoce más", que abre el bloque .vic-hidden del final de la sección:
+         los data-mas no se tocaron, así que los modales siguen funcionando.
 
-           alt="" a propósito: el <h3> de al lado dice exactamente lo mismo, y
-           duplicarlo obliga a quien usa lector de pantalla a oírlo dos veces.
-           Los iconos SVG siguen en iconos.js por si hay que volver atrás. -->
-      <div class="vic-card vic-card--accent vic-card--hoverable vic-valor">
-        <span class="benefit-media"><span class="benefit-illustration"><img src="assets/brand/beneficios/materia-por-materia.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span></span>
-        <h3>Materia por materia</h3>
-        <p>Cálculo, álgebra, física y química: las que reprueban generaciones enteras.</p>
-        <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="materias">Conoce más</button>
+         data-revela (de ve.js), NO data-reveal (del sitio): poner los dos
+         animaría el bloque dos veces. -->
+    <div class="ve-zigzag">
+      <div class="ve-fila">
+        <div data-revela>
+          <div class="ve-rotulo">Materia por materia</div>
+          <h3 class="ve-h2" style="font-size:clamp(1.6rem,1.3rem + 1.2vw,2.3rem)">Cálculo, álgebra, física y química, tema por tema.</h3>
+          <p class="ve-lead">Las materias que más se reprueban, explicadas desde la base hasta el nivel del examen.</p>
+          <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="materias">Conoce más</button>
+        </div>
+        <div class="ve-fila__arte" data-revela="1"><img src="assets/brand/beneficios/materia-por-materia.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       </div>
-      <div class="vic-card vic-card--accent vic-card--hoverable vic-valor">
-        <span class="benefit-media"><span class="benefit-illustration"><img src="assets/brand/beneficios/tutor-disponible.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span></span>
-        <h3>Tutor IA 24/7</h3>
-        <p>Explica el paso 3 a las 11 pm y avisa al profesor si algo no avanza.</p>
-        <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="tutor">Conoce más</button>
+      <div class="ve-fila">
+        <div data-revela>
+          <div class="ve-rotulo">Tutor IA 24/7</div>
+          <h3 class="ve-h2" style="font-size:clamp(1.6rem,1.3rem + 1.2vw,2.3rem)">Te explica el paso 3 a las 11 de la noche.</h3>
+          <p class="ve-lead">Y si algo no avanza, avisa a tu profesor para que lo vean juntos en clase.</p>
+          <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="tutor">Conoce más</button>
+        </div>
+        <div class="ve-fila__arte" data-revela="1"><img src="assets/brand/beneficios/tutor-disponible.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       </div>
-      <div class="vic-card vic-card--accent vic-card--hoverable vic-valor">
-        <span class="benefit-media"><span class="benefit-illustration"><img src="assets/brand/beneficios/progreso-por-tema.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span></span>
-        <h3>Sabes dónde estás parado</h3>
-        <p>Cada ejercicio actualiza tu dominio por tema. No un promedio: una curva viva.</p>
-        <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="datos">Conoce más</button>
+      <div class="ve-fila">
+        <div data-revela>
+          <div class="ve-rotulo">Sabes dónde estás parado</div>
+          <h3 class="ve-h2" style="font-size:clamp(1.6rem,1.3rem + 1.2vw,2.3rem)">Tu dominio por tema, no un promedio.</h3>
+          <p class="ve-lead">Cada ejercicio actualiza tu avance. Lo ves tú, tu profesor y tu familia.</p>
+          <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="datos">Conoce más</button>
+        </div>
+        <div class="ve-fila__arte" data-revela="1"><img src="assets/brand/beneficios/progreso-por-tema.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       </div>
-      <div class="vic-card vic-card--accent vic-card--hoverable vic-valor">
-        <span class="benefit-media"><span class="benefit-illustration"><img src="assets/brand/beneficios/tecnologia-propia.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span></span>
-        <h3>Tecnología propia</h3>
-        <p>Plataforma, modelos e infraestructura hechos en casa por VictoriaDEV.</p>
-        <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="tecnologia">Conoce más</button>
+      <div class="ve-fila">
+        <div data-revela>
+          <div class="ve-rotulo">Tecnología propia</div>
+          <h3 class="ve-h2" style="font-size:clamp(1.6rem,1.3rem + 1.2vw,2.3rem)">Hecha en casa por VictoriaDEV.</h3>
+          <p class="ve-lead">Plataforma, modelos e infraestructura propios, pensados para el examen del IPN.</p>
+          <button class="vic-btn vic-btn--ghost vic-btn--sm" type="button" data-mas="tecnologia">Conoce más</button>
+        </div>
+        <div class="ve-fila__arte" data-revela="1"><img src="assets/brand/beneficios/tecnologia-propia.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
       </div>
     </div>
 
@@ -285,6 +313,63 @@
       <p style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vic-azul);margin:0 0 16px">Tech, Data & AI</p>
       <p style="font-size:16px;line-height:1.65;margin:0 0 18px">Ingeniero en Sistemas Computacionales (ESCOM-IPN) y Maestro en Análisis y Visualización de Datos Masivos (UNIR). Campeón estatal de Matemáticas de Tabasco (2015) y más de 7 años como docente de ciencias. Actualmente Application Software Engineer en Oracle, con 5 años de experiencia.</p>
       <div class="vic-row" style="gap:8px"><span class="vic-tag">Software</span><span class="vic-tag">Data</span><span class="vic-tag">AI</span></div><span class="vic-tag">Education</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TE PRESENTO A VICO =================
+     Copiada de la plantilla de la skill victoriaedu-web. Va en BLANCO, igual que
+     el resto de la página: la versión de caja oscura se descartó porque "no era
+     del mismo estilo que todo lo demás".
+
+     Aparece una sola vez en el sitio. Los adornos del cielo (luna, planeta,
+     órbitas, estrellas) van detrás del contenido con z-index -1 y se ocultan en
+     celular. El chat es una muestra del producto, no un testimonio. -->
+<section id="vico" class="ve-seccion ve-con-cielo ve-presenta">
+  <span class="ve-orbita" style="--r:340px;--vuelta:70s;left:50%;top:180px;margin:-340px 0 0 -340px" aria-hidden="true"></span>
+  <span class="ve-orbita ve-orbita--punteada" style="--r:470px;--vuelta:110s;--punto:var(--ve-cian);left:50%;top:180px;margin:-470px 0 0 -470px;animation-direction:reverse" aria-hidden="true"></span>
+  <img class="ve-luna" src="assets/cielo/luna.svg" alt="" aria-hidden="true" style="width:110px;left:7%;top:9%">
+  <img class="ve-planeta" src="assets/cielo/planeta.svg" alt="" aria-hidden="true" style="width:150px;right:6%;top:22%">
+  <span class="ve-estrella4" style="left:22%;top:12%" aria-hidden="true"></span>
+  <span class="ve-estrella4" style="--t:14px;--c:var(--ve-cian);--d:1.2s;right:24%;top:8%" aria-hidden="true"></span>
+  <span class="ve-estrella4" style="--t:12px;--d:2s;left:12%;top:46%" aria-hidden="true"></span>
+  <div class="ve-contenedor">
+    <div class="ve-destello ve-presenta__cabeza" data-revela>
+      <span class="ve-halo" style="--t:340px" aria-hidden="true"></span>
+      <img class="ve-presenta__vico ve-vico--flota" src="assets/vico/cabeza.svg" alt="Vico" width="190" height="171">
+    </div>
+    <div class="ve-rotulo" data-revela="1" style="justify-content:center">Tu tutor IA · 24/7</div>
+    <h2 class="ve-h2" data-revela="2">Te presento a <span class="ve-acento">Vico</span></h2>
+    <p class="ve-lead" data-revela="3" style="margin-inline:auto">Te explica paso a paso, a la hora que estudies, y le avisa a tu profesor cuando algo no avanza.</p>
+    <div class="ve-dos" style="margin-top:3rem;text-align:left">
+      <div class="ve-app ve-canto ve-canto--gira" data-revela>
+        <div class="ve-app__cabeza"><span class="ve-app__titulo">Chat con Vico</span><span class="ve-etiqueta ve-etiqueta--vivo">En línea</span></div>
+        <div class="ve-chat">
+          <div class="ve-msj ve-msj--yo">No entiendo de dónde sale el 37.5, ¿me lo explicas paso a paso?</div>
+          <div class="ve-msj ve-msj--vico">
+            <span class="ve-avatar"><img src="assets/vico/cabeza.svg" alt=""></span>
+            <div>
+              <p style="margin:0 0 .6rem;color:inherit">¡Claro! Ese 37.5 viene del término <span class="ve-mate">½<i>at</i>²</span> de la fórmula.</p>
+              <p style="margin:0 0 .3rem;color:inherit"><b>Parte 1:</b> <span class="ve-mate"><i>v</i>₀<i>t</i> = 4 × 5 = 20 m</span></p>
+              <p style="margin:0 0 .3rem;color:inherit"><b>Parte 2:</b> <span class="ve-mate">½<i>at</i>² = ½(3)(25) = 37.5 m</span></p>
+              <p style="margin:0;color:inherit"><b>Sumando:</b> <span class="ve-mate"><i>d</i> = 20 + 37.5 = <span class="ve-ok">57.5 m</span></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-revela="1">
+        <h3 class="ve-h3">La IA sugiere la ruta. Un profesor la valida.</h3>
+        <p>Vico detecta en qué temas fallas y te lo explica paso a paso. Cada ruta la revisa un profesor. No prometemos un lugar seguro: prometemos que sabrás exactamente qué te falta.</p>
+        <div class="ve-app" style="margin-top:1.5rem">
+          <div class="ve-app__cabeza"><span class="ve-app__titulo">Tu dominio por tema</span></div>
+          <ul class="ve-barras">
+            <li class="ve-barra"><span>Álgebra</span><span class="ve-barra__pista"><span class="ve-barra__relleno" style="--v:81"></span></span><span class="ve-barra__num">81%</span></li>
+            <li class="ve-barra"><span>Física</span><span class="ve-barra__pista"><span class="ve-barra__relleno" style="--v:71"></span></span><span class="ve-barra__num">71%</span></li>
+            <li class="ve-barra"><span>Química</span><span class="ve-barra__pista"><span class="ve-barra__relleno" style="--v:76"></span></span><span class="ve-barra__num">76%</span></li>
+          </ul>
+        </div>
+        <span class="ve-nota">Deep Knowledge Tracing: tu dominio por tema se recalcula con cada respuesta.</span>
+      </div>
     </div>
   </div>
 </section>

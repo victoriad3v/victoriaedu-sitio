@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" data-tema="sobrio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -397,6 +397,21 @@ img { max-width: 100%; }
 /* El CTA se pinta dos veces: fuera del menú (escritorio) y dentro (móvil).
    Cada breakpoint muestra exactamente uno. */
 .vic-navbar__links .vic-navbar__cta { display: none; }
+/* Escritorio angosto (861–1000 px): es la banda donde la barra todavía va
+   desplegada y tiene que caber todo —cinco enlaces, "Iniciar sesión" y el CTA—.
+   Con el botón de entrar al campus se pasaba 2 px y aparecía scroll de lado.
+   Se aprieta el aire, que es lo que sobra, antes que esconder un botón.
+   Debajo de 860 px ya no aplica: ahí el menú se vuelve desplegable. */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .vic-navbar__inner { gap: 16px; padding-inline: 18px; }
+  .vic-navbar__links { gap: 14px; font-size: 14px; }
+  /* Un enlace de menú partido en dos renglones descuadra la barra entera:
+     que se apriete el aire, no las palabras. */
+  .vic-navbar__links > a,
+  .vic-navbar__links .vic-nav-item__label { white-space: nowrap; }
+  .vic-navbar__cta { padding-inline: 16px; }
+}
+
 /* 44px y no 42: es el único control de la navegación en móvil y se quedaba dos
    píxeles por debajo del mínimo táctil. La diferencia no se ve; fallarlo, sí. */
 .vic-navbar__toggle {
@@ -2786,6 +2801,914 @@ img { max-width: 100%; }
   .v404__avion { animation: none; }
 }
 
+/* ==========================================================================
+   BLOG
+   --------------------------------------------------------------------------
+   Dos piezas: la rejilla de tarjetas del índice (`blog.html`) y la tipografía
+   de artículo (`.vic-prose`).
+
+   El blog existe para búsqueda: alguien busca "qué es el MRU" y cae aquí. Por
+   eso el cuerpo prioriza legibilidad larga —medida de 68ch, interlínea 1.75—
+   sobre densidad. Los CTAs a la plática van intercalados, no solo al final:
+   quien resolvió su duda a la mitad del artículo se va, y ese es el momento de
+   ofrecerle algo.
+   ========================================================================== */
+
+/* --- Índice de artículos -------------------------------------------------- */
+.vic-blog-grid {
+  display: grid; gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+}
+.vic-blog-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 24px 22px;
+  background: var(--vic-blanco);
+  border: 1px solid var(--vic-border);
+  border-radius: var(--vic-radius-lg);
+  text-decoration: none; color: inherit;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.vic-blog-card:hover,
+.vic-blog-card:focus-visible {
+  border-color: var(--vic-azul);
+  transform: translateY(-2px);
+  box-shadow: var(--vic-shadow-md, 0 6px 20px rgba(0,0,0,.07));
+  outline: none;
+}
+.vic-blog-card__meta {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-family: var(--vic-font-mono, monospace);
+  font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--vic-text-muted);
+}
+.vic-blog-card__materia { color: var(--vic-azul); font-weight: 700; }
+.vic-blog-card h3 {
+  font-size: 19px; line-height: 1.3; margin: 0; color: var(--vic-azul-profundo);
+}
+.vic-blog-card p { font-size: 14px; line-height: 1.6; margin: 0; color: var(--vic-text-muted); flex: 1; }
+.vic-blog-card__mas { font-size: 14px; font-weight: 600; color: var(--vic-azul); }
+
+/* --- Cuerpo del artículo -------------------------------------------------- */
+.vic-prose { max-width: 68ch; font-size: 17px; line-height: 1.75; color: var(--vic-text-body); }
+.vic-prose > * + * { margin-top: 1.1em; }
+.vic-prose h2 {
+  font-family: var(--vic-font-display); font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.25; color: var(--vic-azul-profundo);
+  margin-top: 2em; margin-bottom: .2em; scroll-margin-top: 90px;
+}
+.vic-prose h3 {
+  font-size: 20px; line-height: 1.35; color: var(--vic-azul-profundo);
+  margin-top: 1.6em; margin-bottom: .1em; scroll-margin-top: 90px;
+}
+.vic-prose a { color: var(--vic-azul); text-decoration: underline; text-underline-offset: 2px; }
+.vic-prose a:hover { color: var(--vic-azul-profundo); }
+.vic-prose strong { color: var(--vic-azul-profundo); font-weight: 650; }
+.vic-prose ul, .vic-prose ol { padding-left: 1.3em; }
+.vic-prose li + li { margin-top: .45em; }
+.vic-prose img { max-width: 100%; height: auto; border-radius: var(--vic-radius-lg); display: block; }
+.vic-prose figcaption { font-size: 13px; color: var(--vic-text-muted); margin-top: 8px; line-height: 1.5; }
+
+/* Fórmula destacada. Centrada y en mono: en un texto de física la fórmula es
+   el ancla visual a la que el ojo vuelve, y tiene que distinguirse del párrafo
+   sin necesidad de cargar MathJax por tres ecuaciones. */
+.vic-formula {
+  margin: 1.6em 0; padding: 22px 24px; text-align: center;
+  background: var(--vic-bg-canvas);
+  border: 1px solid var(--vic-border);
+  border-left: 3px solid var(--vic-azul);
+  border-radius: var(--vic-radius-sm);
+  font-family: var(--vic-font-mono, monospace);
+  font-size: clamp(17px, 2vw, 21px); line-height: 1.5; color: var(--vic-azul-profundo);
+}
+.vic-formula small {
+  display: block; margin-top: 10px;
+  font-family: var(--vic-font-body); font-size: 13px;
+  color: var(--vic-text-muted); letter-spacing: 0;
+}
+.vic-prose var { font-style: italic; font-family: var(--vic-font-mono, monospace); color: var(--vic-azul-profundo); }
+
+/* Cajas de apoyo: ejemplo resuelto, ojo (trampa del examen) y dato. */
+.vic-caja {
+  margin: 1.6em 0; padding: 20px 22px;
+  border-radius: var(--vic-radius-lg);
+  border: 1px solid var(--vic-border);
+  background: var(--vic-blanco);
+  font-size: 16px; line-height: 1.65;
+}
+.vic-caja > * + * { margin-top: .8em; }
+.vic-caja__tit {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--vic-font-mono, monospace);
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  margin: 0 0 4px;
+}
+.vic-caja--ejemplo { background: var(--vic-info-soft); border-color: rgba(44,77,157,.22); }
+.vic-caja--ejemplo .vic-caja__tit { color: var(--vic-info-text); }
+.vic-caja--ojo { background: var(--vic-warning-soft); border-color: rgba(181,107,0,.25); }
+.vic-caja--ojo .vic-caja__tit { color: var(--vic-warning-text); }
+.vic-caja--clave { background: var(--vic-success-soft); border-color: rgba(25,122,82,.22); }
+.vic-caja--clave .vic-caja__tit { color: var(--vic-success-text); }
+
+/* Tabla compacta: la .vic-table del sitio trae min-width 860px porque vive en
+   la tabla de cortes, que sí es ancha. Dentro de un artículo eso obliga a
+   scroll horizontal sin motivo. */
+.vic-table--compacta { min-width: 0; }
+.vic-table--compacta th, .vic-table--compacta td { padding: 11px 14px; }
+
+/* CTA intercalado a la plática. Va dentro del cuerpo, entre secciones. */
+.vic-cta-articulo {
+  margin: 2.2em 0; padding: 26px 26px 24px;
+  border-radius: var(--vic-radius-lg);
+  background: var(--vic-bg-impacto, var(--vic-azul-profundo));
+  color: #fff;
+}
+.vic-cta-articulo h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.3; color: #fff; }
+.vic-cta-articulo p { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.8); }
+.vic-cta-articulo .vic-btn { margin: 0; }
+.vic-cta-articulo__pie { font-size: 13px; color: rgba(255,255,255,.6); margin: 12px 0 0; }
+
+/* Índice lateral del artículo. En escritorio se queda fijo al lado; por debajo
+   de 1024px se convierte en una lista normal arriba del cuerpo. */
+.vic-articulo-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+@media (min-width: 1024px) {
+  .vic-articulo-grid { grid-template-columns: 1fr 232px; gap: 56px; align-items: start; }
+  .vic-articulo-indice { position: sticky; top: 92px; order: 2; }
+}
+.vic-articulo-indice__tit {
+  font-family: var(--vic-font-mono, monospace);
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--vic-text-muted); margin: 0 0 12px;
+}
+.vic-articulo-indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.vic-articulo-indice a {
+  display: block; padding: 7px 12px; border-left: 2px solid var(--vic-border);
+  font-size: 14px; line-height: 1.4; color: var(--vic-text-muted); text-decoration: none;
+  transition: color .15s ease, border-color .15s ease;
+}
+.vic-articulo-indice a:hover,
+.vic-articulo-indice a.is-activo { color: var(--vic-azul); border-left-color: var(--vic-azul); }
+
+@media (max-width: 720px) {
+  .vic-prose { font-size: 16px; }
+  .vic-cta-articulo { padding: 22px 20px; }
+  .vic-cta-articulo .vic-btn { width: 100%; }
+}
+
+
+/* ============== inline from ve-tokens.css ============== */
+/* =====================================================================
+   VictoriaEDU · web SOBRIA · TOKENS
+   ---------------------------------------------------------------------
+   Fondo blanco, mucho aire, un solo color fuerte (el azul de marca),
+   como Duolingo / Khan Academy pero con la identidad de VictoriaEDU:
+   azul #2C4D9D, azul profundo #223A74, cian #58A9C0, guinda #310E17
+   (solo detalles), Creato Display + Inter + JetBrains Mono, Vico.
+   Del spot "cielo" se toman detalles en version de dia: estrellitas
+   azules tenues, orbitas, luna/planeta, canto de luz, degradado azul→cian,
+   camino punteado y destello a 18°. La noche solo en el pie.
+   Los valores --vic-* son los mismos del sitio actual (victoria.css),
+   asi la capa victoria-sobrio.css encaja sin pelear.
+   ===================================================================== */
+
+@font-face { font-family: "Creato Display"; font-weight: 400; font-display: swap; src: url("../fonts/CreatoDisplay-Regular.otf") format("opentype"); }
+@font-face { font-family: "Creato Display"; font-weight: 500; font-display: swap; src: url("../fonts/CreatoDisplay-Medium.otf") format("opentype"); }
+@font-face { font-family: "Creato Display"; font-weight: 700; font-display: swap; src: url("../fonts/CreatoDisplay-Bold.otf") format("opentype"); }
+@font-face { font-family: "Creato Display"; font-weight: 800; font-display: swap; src: url("../fonts/CreatoDisplay-ExtraBold.otf") format("opentype"); }
+@font-face { font-family: "Creato Display"; font-weight: 900; font-display: swap; src: url("../fonts/CreatoDisplay-Black.otf") format("opentype"); }
+
+:root {
+  /* --- Marca --- */
+  --ve-azul: #2C4D9D;            /* el unico color fuerte: botones, enlaces, palabra destacada */
+  --ve-azul-hundido: #1E3672;    /* borde inferior de los botones (efecto que se hunde) */
+  --ve-azul-profundo: #223A74;   /* titulos */
+  --ve-azul-suave: #E8EEF9;      /* fondos de iconos, etiquetas, seleccion */
+  --ve-azul-claro: #6C8AC7;
+  --ve-cian: #58A9C0;            /* acentos chicos: rotulos, progreso */
+  --ve-cian-suave: #E4F3F7;
+  --ve-guinda: #310E17;          /* solo detalles (pie, sellos); nunca fondos grandes */
+
+  /* --- Neutros --- */
+  --ve-blanco: #FFFFFF;
+  --ve-gris-fondo: #F5F7FB;      /* franjas alternas (cifras, materias) */
+  --ve-linea: #E3E7EF;           /* bordes de tarjetas y botones secundarios */
+  --ve-linea-fuerte: #CDD3DF;
+  --ve-texto: #1B2238;           /* titulos oscuros neutros */
+  --ve-cuerpo: #4A5368;          /* parrafos */
+  --ve-tenue: #6E768A;           /* notas */
+
+  /* --- Estados (los mismos del sitio) --- */
+  --ve-verde: #197A52;  --ve-verde-suave: #DDEFE6;
+  --ve-rojo:  #B3261E;  --ve-rojo-suave:  #F5DAD8;
+  --ve-ambar: #B56B00;  --ve-ambar-suave: #FBECD6;
+
+  /* --- Cielo claro: cuanto se notan los adornos del spot (0 = nada, 1 = normal) --- */
+  --ve-cielo: 1;
+  --ve-degradado: linear-gradient(90deg, #2C4D9D 0%, #3E7BEF 55%, #2A9DC4 100%);
+  --ve-halo: 0 1px 2px rgba(27,34,56,.05), 0 14px 36px rgba(62,123,239,.13), 0 0 0 1px rgba(44,77,157,.04);
+
+  /* --- Noche (pie) --- */
+  --ve-noche-centro: #13244E;
+  --ve-noche: #0B1736;
+  --ve-noche-orilla: #050B1F;
+  --ve-noche-panel: #0D1838;
+  --ve-noche-panel-2: #132248;
+  --ve-noche-texto: #F4F6FF;
+  --ve-noche-cuerpo: #C9D3EE;
+
+  /* --- Tipografia --- */
+  --ve-display: "Creato Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ve-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ve-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ve-t-hero: clamp(2.4rem, 1.5rem + 3.6vw, 4.2rem);
+  --ve-t-h2: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  --ve-t-h3: clamp(1.2rem, 1.1rem + .4vw, 1.4rem);
+  --ve-t-lead: clamp(1.05rem, 1rem + .3vw, 1.25rem);
+
+  /* --- Medidas --- */
+  --ve-radio: 20px;
+  --ve-radio-chico: 14px;
+  --ve-ancho: 1120px;
+  --ve-seccion: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --ve-sombra: 0 1px 2px rgba(27,34,56,.04), 0 8px 24px rgba(27,34,56,.06);
+  --ve-sombra-alta: 0 2px 4px rgba(27,34,56,.05), 0 18px 40px rgba(34,58,116,.12);
+  --ve-anillo: 0 0 0 3px rgba(44,77,157,.25);
+
+  /* --- Movimiento: poco y suave --- */
+  --ve-salida: cubic-bezier(.16, 1, .3, 1);
+  --ve-dur: .6s;
+}
+
+
+/* ============== inline from ve.css ============== */
+/* =====================================================================
+   VictoriaEDU · web SOBRIA · COMPONENTES  (prefijo .ve-)
+   ---------------------------------------------------------------------
+   Requiere ve-tokens.css antes. Principios (Duolingo / Khan Academy):
+   blanco, mucho aire, un color fuerte, bordes finos en vez de sombras,
+   botones solidos que "se hunden", la mascota como protagonista y
+   movimiento minimo. Del spot cielo: detalles de dia (estrellitas, orbitas, canto de luz).
+   ===================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+.ve, .ve * { box-sizing: border-box; }
+body.ve { margin: 0; background: var(--ve-blanco); color: var(--ve-cuerpo); font: 400 1rem/1.65 var(--ve-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.ve img { max-width: 100%; height: auto; }
+.ve a { color: var(--ve-azul); }
+.ve ::selection { background: var(--ve-azul-suave); color: var(--ve-azul-profundo); }
+.ve :focus-visible { outline: 3px solid rgba(44,77,157,.45); outline-offset: 3px; border-radius: 8px; }
+
+.ve-contenedor { width: min(100% - 2.5rem, var(--ve-ancho)); margin-inline: auto; }
+.ve-seccion { padding-block: var(--ve-seccion); }
+.ve-seccion--gris { background: var(--ve-gris-fondo); }
+.ve-centro { text-align: center; }
+.ve-centro .ve-lead { margin-inline: auto; }
+.ve-saltar { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1rem; border-radius: 10px; background: var(--ve-azul); color: #fff !important; }
+.ve-saltar:focus { top: 1rem; }
+
+/* ------------------------------------------------------------------ */
+/* Texto                                                               */
+/* ------------------------------------------------------------------ */
+.ve-hero-titulo { margin: 0; font: 800 var(--ve-t-hero)/1.08 var(--ve-display); color: var(--ve-azul-profundo); letter-spacing: -.02em; text-wrap: balance; }
+.ve-h2 { margin: 0 0 1rem; font: 800 var(--ve-t-h2)/1.12 var(--ve-display); color: var(--ve-azul-profundo); letter-spacing: -.015em; text-wrap: balance; }
+.ve-h3 { margin: 0 0 .4rem; font: 700 var(--ve-t-h3)/1.25 var(--ve-display); color: var(--ve-texto); }
+.ve-lead { max-width: 38rem; margin: 0; font-size: var(--ve-t-lead); line-height: 1.6; color: var(--ve-cuerpo); text-wrap: pretty; }
+/* Palabra destacada: degradado azul→cian del cielo, sin brillo animado. Una por titulo. */
+.ve-acento { background-image: var(--ve-degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }  /* azul → cian, del spot cielo */
+/* Rotulo de seccion: "03 · El método Victoria" */
+.ve-rotulo { display: inline-flex; align-items: center; gap: .55em; margin-bottom: 1rem; font: 700 .75rem/1.3 var(--ve-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ve-azul); }
+.ve-rotulo::before { content: ""; width: 1.4rem; height: 2px; border-radius: 2px; background: var(--ve-cian); }
+.ve-centro .ve-rotulo::before { display: none; }
+.ve-nota { display: block; margin-top: .75rem; font-size: .88rem; color: var(--ve-tenue); }
+
+/* ------------------------------------------------------------------ */
+/* Botones (estilo Duolingo: solido con borde inferior que se hunde)   */
+/* ------------------------------------------------------------------ */
+.ve-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: 3.25rem; padding: 0 1.6rem; border-radius: var(--ve-radio-chico); border: 2px solid transparent; cursor: pointer;
+  font: 700 1rem/1 var(--ve-display); letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+  background: var(--ve-azul); color: #fff !important; box-shadow: 0 4px 0 var(--ve-azul-hundido);
+  transition: translate .12s, box-shadow .12s, background .2s, filter .2s;
+}
+.ve-boton:hover { filter: brightness(1.08); }
+.ve-boton:active { translate: 0 4px; box-shadow: 0 0 0 var(--ve-azul-hundido); }
+.ve-boton--sec { background: var(--ve-blanco); color: var(--ve-azul) !important; border-color: var(--ve-linea); box-shadow: 0 4px 0 var(--ve-linea); }
+.ve-boton--sec:hover { filter: none; background: var(--ve-gris-fondo); }
+.ve-boton--sec:active { box-shadow: 0 0 0 var(--ve-linea); }
+.ve-boton--chico { min-height: 2.6rem; padding: 0 1.1rem; font-size: .92rem; box-shadow: 0 3px 0 var(--ve-azul-hundido); }
+.ve-boton--sec.ve-boton--chico { box-shadow: 0 3px 0 var(--ve-linea); }
+.ve-boton--ancho { width: 100%; }
+.ve-boton svg { width: 1.15em; height: 1.15em; flex: none; }
+.ve-botones { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.ve-botones--pila { flex-direction: column; max-width: 22rem; }
+
+/* ------------------------------------------------------------------ */
+/* Tarjetas (borde fino, sin sombra; al pasar el raton se marca)        */
+/* ------------------------------------------------------------------ */
+.ve-tarjeta { position: relative; background: var(--ve-blanco); border: 2px solid var(--ve-linea); border-radius: var(--ve-radio); padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); color: var(--ve-cuerpo); }
+.ve-tarjeta p { margin: 0; }
+.ve-tarjeta--hover { transition: border-color .2s, translate .2s var(--ve-salida), box-shadow .2s; }
+.ve-tarjeta--hover:hover { border-color: var(--ve-azul-claro); translate: 0 -3px; box-shadow: var(--ve-sombra); }
+a.ve-tarjeta { display: block; text-decoration: none; }
+/* Tarjeta-enlace con flecha (como las de "Family / Teacher" de Khan) */
+.ve-tarjeta--flecha { display: flex !important; align-items: center; justify-content: space-between; gap: 1rem; }
+.ve-tarjeta--flecha::after { content: "›"; font: 400 1.8rem/1 var(--ve-display); color: var(--ve-azul); }
+/* Interfaz de la plataforma redibujada (diagnostico, chat): tarjeta con sombra suave */
+.ve-app { position: relative; background: var(--ve-blanco); border: 1px solid var(--ve-linea); border-radius: var(--ve-radio); box-shadow: var(--ve-halo); padding: 1.5rem; }
+.ve-app__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.ve-app__titulo { font: 700 1rem/1.2 var(--ve-display); color: var(--ve-texto); }
+
+.ve-icono { width: 3rem; height: 3rem; display: grid; place-items: center; margin-bottom: 1rem; border-radius: 14px; background: var(--ve-azul-suave); color: var(--ve-azul); }
+.ve-icono svg { width: 1.45rem; height: 1.45rem; }
+
+/* Etiquetas */
+.ve-etiqueta { display: inline-flex; align-items: center; gap: .4em; padding: .3rem .7rem; border-radius: 999px; font: 700 .72rem/1 var(--ve-mono); letter-spacing: .08em; text-transform: uppercase; background: var(--ve-azul-suave); color: var(--ve-azul); }
+.ve-etiqueta--vivo { background: var(--ve-verde-suave); color: var(--ve-verde); }
+.ve-etiqueta--vivo::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; animation: ve-late 1.6s ease-in-out infinite; }
+@keyframes ve-late { 50% { opacity: .3; } }
+
+/* Pastillas de materias (como "Explore our courses" de Khan) */
+.ve-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.ve-chip { display: inline-flex; align-items: center; gap: .6rem; min-height: 3.1rem; padding: 0 1.3rem; border: 2px solid var(--ve-linea); border-radius: 999px; background: var(--ve-blanco); font: 600 1rem var(--ve-body); color: var(--ve-texto); text-decoration: none; transition: border-color .2s, background .2s; }
+.ve-chip:hover { border-color: var(--ve-azul-claro); background: var(--ve-azul-suave); }
+.ve-chip b { font: 700 .95rem var(--ve-mono); color: var(--ve-azul); }
+
+/* ------------------------------------------------------------------ */
+/* Datos                                                               */
+/* ------------------------------------------------------------------ */
+.ve-barras { display: grid; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.ve-barra { display: grid; grid-template-columns: 6rem 1fr 3rem; align-items: center; gap: .8rem; font-size: .92rem; color: var(--ve-texto); }
+.ve-barra__pista { height: .6rem; border-radius: 999px; background: var(--ve-gris-fondo); box-shadow: inset 0 0 0 1px var(--ve-linea); overflow: hidden; }
+.ve-barra__relleno { display: block; height: 100%; width: calc(var(--v) * 1%); border-radius: inherit; background: linear-gradient(90deg, var(--ve-azul), #3E7BEF 60%, var(--ve-cian)); transform-origin: left; scale: 0 1; transition: scale 1s var(--ve-salida) .2s; }
+.es-visible .ve-barra__relleno, .ve-barras.es-visible .ve-barra__relleno { scale: 1 1; }
+.ve-barra--baja .ve-barra__relleno { background: var(--ve-rojo); }
+.ve-barra__num { font: 700 .85rem var(--ve-mono); text-align: right; color: var(--ve-tenue); }
+
+/* Franja de cifras (como la de Khan) */
+.ve-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; text-align: center; }
+.ve-cifra__num { display: block; font: 800 clamp(2.2rem, 1.7rem + 1.8vw, 3.2rem)/1 var(--ve-display); color: var(--ve-azul-profundo); letter-spacing: -.02em; }
+.ve-cifra__txt { display: block; margin-top: .5rem; font-size: .95rem; color: var(--ve-cuerpo); }
+
+/* ------------------------------------------------------------------ */
+/* Zigzag: texto + ilustracion alternando (Duolingo)                   */
+/* ------------------------------------------------------------------ */
+.ve-zigzag { display: grid; gap: clamp(4rem, 3rem + 4vw, 7rem); }
+.ve-fila { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+.ve-fila:nth-child(even) > :first-child { order: 2; }
+.ve-fila__arte { display: grid; place-items: center; }
+.ve-fila__arte img { width: min(100%, 420px); border-radius: var(--ve-radio); }
+@media (max-width: 820px) {
+  .ve-fila { grid-template-columns: 1fr; text-align: center; }
+  .ve-fila:nth-child(even) > :first-child { order: 0; }
+  .ve-fila .ve-lead { margin-inline: auto; }
+  .ve-fila .ve-rotulo::before { display: none; }
+}
+
+/* Dos columnas generica */
+.ve-dos { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(2rem, 1rem + 4vw, 5rem); }
+@media (max-width: 900px) { .ve-dos { grid-template-columns: 1fr; } }
+.ve-rejilla { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+
+/* ------------------------------------------------------------------ */
+/* Metodo: pasos numerados                                             */
+/* ------------------------------------------------------------------ */
+.ve-pasos { position: relative; display: grid; gap: 1.25rem; grid-template-columns: repeat(5, 1fr); margin: 3rem 0 0; padding: 0; list-style: none; counter-reset: paso; }
+.ve-pasos::before { content: ""; position: absolute; left: 4%; right: 4%; top: 2.8rem; border-top: 2px dashed rgba(44,77,157,.22); z-index: -1; }  /* el camino punteado del cielo */
+@media (max-width: 1000px) { .ve-pasos::before { display: none; } }
+.ve-paso { position: relative; padding: 1.5rem 1.25rem; border: 2px solid var(--ve-linea); border-radius: var(--ve-radio); background: var(--ve-blanco); }
+.ve-paso::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; margin-bottom: 1rem; border-radius: 50%; font: 800 1.1rem var(--ve-display); background: var(--ve-azul-suave); color: var(--ve-azul); }
+.ve-paso:last-child { border-color: var(--ve-azul); }
+.ve-paso:last-child::before { background: var(--ve-azul); color: #fff; }
+.ve-paso h3 { margin: 0 0 .35rem; font: 700 1.08rem/1.25 var(--ve-display); color: var(--ve-texto); }
+.ve-paso p { margin: 0; font-size: .93rem; }
+@media (max-width: 1000px) { .ve-pasos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .ve-pasos { grid-template-columns: 1fr; } }
+
+/* Cita */
+.ve-cita { max-width: 46rem; margin: 0 auto; font: 500 clamp(1.3rem, 1.1rem + .9vw, 1.75rem)/1.4 var(--ve-display); color: var(--ve-azul-profundo); text-align: center; text-wrap: balance; }
+.ve-cita footer { margin-top: 1rem; font: 500 .9rem var(--ve-body); color: var(--ve-tenue); }
+
+/* Personas */
+.ve-persona img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: var(--ve-radio-chico); margin-bottom: 1rem; display: block; }
+.ve-persona__nom { display: block; font: 700 1.1rem var(--ve-display); color: var(--ve-texto); }
+.ve-persona__rol { display: block; font-size: .9rem; color: var(--ve-tenue); }
+
+/* Lista con palomitas */
+.ve-lista { display: grid; gap: .7rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.ve-lista li { display: flex; gap: .7rem; align-items: flex-start; }
+.ve-lista li::before { content: ""; flex: none; width: 1.35rem; height: 1.35rem; margin-top: .15rem; border-radius: 50%; background: var(--ve-azul-suave) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C4D9D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12.5l4 4 8-9'/></svg>") center / 70% no-repeat; }
+
+/* ------------------------------------------------------------------ */
+/* Vico                                                                */
+/* ------------------------------------------------------------------ */
+.ve-vico { display: block; filter: drop-shadow(0 18px 24px rgba(34,58,116,.18)); }
+.ve-vico--flota { animation: ve-flota 6s ease-in-out infinite; }
+@keyframes ve-flota { 50% { translate: 0 -10px; } }
+.ve-avatar { width: 2.6rem; height: 2.6rem; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--ve-azul-suave); box-shadow: 0 0 0 2px var(--ve-blanco), 0 0 0 4px var(--ve-azul-suave); }
+.ve-avatar img { width: 104%; margin-top: 8%; }
+
+/* Chat */
+.ve-chat { display: grid; gap: 1rem; }
+.ve-msj { max-width: 88%; padding: .9rem 1.1rem; border-radius: 18px; font-size: .95rem; line-height: 1.5; }
+.ve-msj--yo { justify-self: end; background: var(--ve-azul); color: #fff; border-bottom-right-radius: 6px; }
+.ve-msj--vico { display: flex; gap: .8rem; align-items: flex-start; background: var(--ve-gris-fondo); color: var(--ve-texto); border-bottom-left-radius: 6px; }
+.ve-mate { font-family: "Times New Roman", serif; font-size: 1.08em; }
+.ve-mate i { font-style: italic; }
+.ve-ok { color: var(--ve-verde); font-weight: 700; }
+
+/* ------------------------------------------------------------------ */
+/* Cielo claro: los detalles del spot "cielo" en version de dia        */
+/* Todos respetan --ve-cielo (0 = sin adornos, 1 = normal).             */
+/* ------------------------------------------------------------------ */
+/* Estrellitas azules muy tenues, fijas detras de toda la pagina (ve.js) */
+.ve-firmamento { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--ve-cielo); }
+.ve-firmamento canvas { width: 100%; height: 100%; display: block; }
+/* Luz azul suave arriba del hero (el "centro" del cielo, de dia) */
+.ve-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--ve-cielo);
+  background: radial-gradient(60% 55% at 78% 30%, rgba(62,123,239,.10), transparent 70%), radial-gradient(40% 40% at 10% 90%, rgba(88,169,192,.08), transparent 70%); }
+/* Orbita: aro fino con un punto que la recorre. Tamaño --r, vuelta --vuelta, punto --punto */
+.ve-orbita { position: absolute; z-index: -1; pointer-events: none; width: calc(var(--r, 300px) * 2); aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(44,77,157,.13); opacity: var(--ve-cielo); animation: ve-girar var(--vuelta, 60s) linear infinite; }
+.ve-orbita::after { content: ""; position: absolute; top: 50%; left: -5px; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%;
+  background: var(--punto, var(--ve-azul)); box-shadow: 0 0 10px var(--punto, var(--ve-azul)); }
+.ve-orbita--punteada { border-style: dashed; border-color: rgba(44,77,157,.18); }
+@keyframes ve-girar { to { rotate: 360deg; } }
+/* Estrella de 4 puntas: decoracion chica (nunca icono) */
+.ve-estrella4 { position: absolute; z-index: -1; pointer-events: none; width: var(--t, 22px); aspect-ratio: 1; background: var(--c, var(--ve-azul)); opacity: calc(var(--ve-cielo) * .55);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0 -50 C3 -8 8 -3 50 0 C8 3 3 8 0 50 C-3 8 -8 3 -50 0 C-8 -3 -3 -8 0 -50 Z'/></svg>") center / contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0 -50 C3 -8 8 -3 50 0 C8 3 3 8 0 50 C-3 8 -8 3 -50 0 C-8 -3 -3 -8 0 -50 Z'/></svg>") center / contain no-repeat;
+  animation: ve-titila 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes ve-titila { 50% { scale: .7; opacity: calc(var(--ve-cielo) * .3); } }
+/* Luna y planeta de dia */
+.ve-luna { position: absolute; z-index: -1; pointer-events: none; opacity: calc(var(--ve-cielo) * .9); }
+.ve-planeta { position: absolute; z-index: -1; pointer-events: none; opacity: var(--ve-cielo); }
+/* Seccion con adornos: le da contexto de posicion */
+.ve-con-cielo { position: relative; isolation: isolate; overflow: clip; }
+
+/* Canto de luz (borde azul→cian) en las piezas protagonistas. --gira lo hace girar lento. */
+@property --ve-giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ve-canto { position: relative; isolation: isolate; border-color: transparent !important; }
+.ve-canto::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--ve-giro), rgba(44,77,157,.85), rgba(62,123,239,.25) 25%, rgba(88,169,192,.9) 50%, rgba(62,123,239,.25) 75%, rgba(44,77,157,.85));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.ve-canto--gira::before { animation: ve-canto 9s linear infinite; }
+@keyframes ve-canto { to { --ve-giro: 360deg; } }
+
+/* Halo detras de Vico o de una pieza */
+.ve-halo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: -1; pointer-events: none; width: var(--t, 420px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(62,123,239,.20), rgba(88,169,192,.08) 45%, transparent 70%); opacity: var(--ve-cielo); }
+/* Destello de marca: una franja fina a -18° que cruza una vez al aparecer */
+.ve-destello { position: relative; isolation: isolate; }
+.ve-destello::after { content: ""; position: absolute; left: 50%; top: 52%; width: 180%; height: 6px; z-index: -1; pointer-events: none; border-radius: 6px;
+  translate: -50% -50%; rotate: -18deg; scale: .2 1; opacity: 0; filter: blur(2px);
+  background: linear-gradient(90deg, transparent, rgba(62,123,239,.55) 45%, rgba(88,169,192,.8) 50%, rgba(62,123,239,.55) 55%, transparent); }
+.ve-destello.es-visible::after { animation: ve-destello 1.4s var(--ve-salida) .25s; }
+@keyframes ve-destello { 0% { scale: .2 1; opacity: 0; } 30% { opacity: 1; } 100% { scale: 1.3 1; opacity: 0; } }
+
+/* "Te presento a Vico": mismo estilo que el resto (blanco + cielo claro) */
+.ve-presenta { text-align: center; }
+.ve-presenta__cabeza { width: fit-content; margin-inline: auto; }
+.ve-presenta__vico { display: block; width: clamp(140px, 15vw, 200px); margin: 0 auto 1.25rem; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 10px 30px rgba(62,123,239,.35)); }
+
+/* ------------------------------------------------------------------ */
+/* Cabecera, hero y pie                                                */
+/* ------------------------------------------------------------------ */
+.ve-cabecera { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 2px solid transparent; transition: border-color .2s; }
+.ve-cabecera.con-linea { border-bottom-color: var(--ve-linea); }
+.ve-cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; }
+.ve-logo { display: inline-flex; align-items: center; }
+.ve-logo img { height: 3rem; width: auto; }  /* logo oficial para fondo claro (victoriaedu_logo_light.svg) */
+.ve-menu { display: flex; align-items: center; gap: clamp(1rem, .5rem + 1.4vw, 1.9rem); margin: 0; padding: 0; list-style: none; }
+.ve-menu a:not(.ve-boton) { color: var(--ve-cuerpo); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.ve-menu a:not(.ve-boton):hover { color: var(--ve-azul); }
+@media (max-width: 860px) { .ve-menu li:not(:last-child) { display: none; } }
+
+.ve-hero { padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(4rem, 3rem + 5vw, 7rem); }
+.ve-hero__arte { position: relative; display: grid; place-items: center; min-height: 420px; }
+.ve-hero__vico { position: relative; z-index: 1; width: clamp(200px, 22vw, 290px); translate: 8% 0; }
+.ve-hero__app { position: absolute; z-index: 2; width: min(300px, 70%); }
+.ve-hero__app--1 { right: -2%; top: 50%; }   /* a la altura del pecho: la cara de Vico queda libre */
+.ve-hero__app--2 { left: -6%; top: 10%; width: min(250px, 60%); }
+.ve-hero__disco { position: absolute; inset: 8% 10%; border-radius: 50%; background: var(--ve-azul-suave); z-index: 0; }
+.ve-hero__disco { background: radial-gradient(circle at 40% 35%, #F1F5FD, var(--ve-azul-suave) 70%); }
+.ve-hero__disco::after { content: ""; position: absolute; inset: -9%; border-radius: 50%; border: 2px dashed rgba(44,77,157,.2); animation: ve-girar 80s linear infinite; }
+/* Busto vivo de Vico (js/vico-busto.js); el circulo azul claro va dentro del SVG */
+.ve-busto { position: relative; z-index: 1; width: clamp(280px, 30vw, 420px); aspect-ratio: 250 / 276; }
+.ve-busto > svg, .ve-busto > img { display: block; width: 100%; height: 100%; overflow: visible; }
+/* tarjetas: el consejo arriba a la izquierda (junto a la cresta), el diagnostico abajo a la derecha (sobre la orilla del circulo) */
+@media (min-width: 601px) {
+  .ve-hero__arte--busto .ve-hero__app--2 { left: -10%; top: 4%; width: min(230px, 52%); }
+  .ve-hero__arte--busto .ve-hero__app--1 { right: -8%; top: auto; bottom: -4%; width: min(270px, 62%); }
+}
+.ve-hero__cifras { display: flex; flex-wrap: wrap; gap: 2.25rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 2px solid var(--ve-linea); }
+.ve-hero__cifras b { display: block; font: 800 1.7rem/1 var(--ve-display); color: var(--ve-azul-profundo); }
+.ve-hero__cifras span { font-size: .88rem; color: var(--ve-tenue); }
+@media (max-width: 900px) { .ve-hero__arte { min-height: 380px; margin-top: 1rem; } }
+
+.ve-pie { position: relative; isolation: isolate; overflow: hidden; padding-block: 3.5rem 2.5rem; background: radial-gradient(90% 140% at 80% 0%, #1B3266, var(--ve-azul-profundo) 45%, #0B1736); color: rgba(255,255,255,.75); font-size: .92rem; }
+.ve-pie .ve-estrellas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.ve-pie a { color: rgba(255,255,255,.85); text-decoration: none; }
+.ve-pie a:hover { color: #fff; }
+.ve-pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+.ve-pie ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+.ve-pie__tit { margin: 0 0 .8rem; font: 700 .75rem var(--ve-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.ve-pie .ve-logo img { height: 3.6rem; filter: brightness(0) invert(1); }  /* logo en blanco sobre el azul del pie */
+
+/* ------------------------------------------------------------------ */
+/* Aparicion al hacer scroll: solo sube y aparece (sin desenfoque)      */
+/* ------------------------------------------------------------------ */
+[data-revela] { opacity: 0; translate: 0 18px; transition: opacity var(--ve-dur) var(--ve-salida), translate var(--ve-dur) var(--ve-salida); transition-delay: calc(var(--retraso, 0) * 80ms); }
+[data-revela].es-visible { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ve *, .ve *::before, .ve *::after { animation: none !important; transition: none !important; }
+  [data-revela] { opacity: 1; translate: 0 0; }
+  .ve-barra__relleno { scale: 1 1; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Celular: Vico arriba y una sola tarjeta debajo; chat a todo lo ancho */
+/* ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+  .ve-hero__arte { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+  .ve-hero__disco { inset: 0 8% auto; aspect-ratio: 1; }
+  .ve-hero__vico { width: 190px; translate: 0 0; }
+  .ve-hero__app { position: relative; inset: auto; width: 100%; margin-top: -1.5rem; }
+  .ve-hero__app--2 { display: none; }
+  .ve-app { padding: 1rem; }
+  .ve-msj { max-width: 100%; }
+  .ve-msj--vico .ve-avatar { display: none; }
+  .ve-luna, .ve-planeta, .ve-orbita { display: none; }
+}
+
+
+/* ============== inline from victoria-sobrio.css ============== */
+/* =====================================================================
+   VictoriaEDU · CAPA DE MIGRACION AL ESTILO SOBRIO
+   ---------------------------------------------------------------------
+   Pasa el sitio ACTUAL (victoria.css + victoria-marca.css, clases .vic-*)
+   al estilo sobrio (blanco, tipo Duolingo / Khan Academy) sin tocar su
+   HTML ni su JS. Se activa solo con <html data-tema="sobrio">.
+
+   Instalacion (detalle en references/migracion.md):
+     <html lang="es-MX" data-tema="sobrio">
+     ... victoria.css y victoria-marca.css como hoy ...
+     <link rel="stylesheet" href="assets/css/ve-tokens.css?v=27">
+     <link rel="stylesheet" href="assets/css/ve.css?v=27">
+     <link rel="stylesheet" href="assets/css/victoria-sobrio.css?v=27">
+     <script src="assets/js/ve.js?v=27" defer></script>
+
+   Mapa: secciones guinda (.vic-section--impacto, .vic-social) → blanco o
+   gris claro · reticula/marca de agua/divisores → fuera · .vic-card,
+   .vic-stat, .vic-paso, .vic-persona → borde fino sin sombra ·
+   .vic-btn--primary → boton solido que se hunde · .vic-eyebrow → rotulo
+   mono azul · cabecera blanca con logo a color · pie azul profundo.
+   ===================================================================== */
+
+html[data-tema="sobrio"] body { background: var(--ve-blanco); color: var(--ve-cuerpo); font-family: var(--ve-body); }
+html[data-tema="sobrio"] h1, html[data-tema="sobrio"] h2 { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] h3, html[data-tema="sobrio"] h4 { color: var(--ve-texto); }
+
+/* --- Fondos -------------------------------------------------------- */
+/* Lo oscuro/guinda pasa a blanco; las franjas grises quedan en gris muy claro */
+html[data-tema="sobrio"] .vic-section,
+html[data-tema="sobrio"] .vic-section--luz,
+html[data-tema="sobrio"] .vic-section--impacto { background: var(--ve-blanco) !important; color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-section--gris,
+html[data-tema="sobrio"] .vic-social,
+html[data-tema="sobrio"] .vic-catalogo,
+html[data-tema="sobrio"] section[style*="background"] { background: var(--ve-gris-fondo) !important; color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-section--impacto p,
+html[data-tema="sobrio"] .vic-paso p,
+html[data-tema="sobrio"] .vic-social p { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-section--impacto h1,
+html[data-tema="sobrio"] .vic-section--impacto h2,
+html[data-tema="sobrio"] .vic-section--impacto h3,
+html[data-tema="sobrio"] .vic-social h2,
+html[data-tema="sobrio"] section[style*="background"] h2 { color: var(--ve-azul-profundo) !important; }
+
+/* Adornos del estilo anterior: fuera */
+html[data-tema="sobrio"] .v-pattern,
+html[data-tema="sobrio"] .v-pattern-subtle,
+html[data-tema="sobrio"] .academic-grid,
+html[data-tema="sobrio"] .section-divider,
+html[data-tema="sobrio"] .vic-hero-deco,
+html[data-tema="sobrio"] .vic-blueprint::before,
+html[data-tema="sobrio"] .vic-blueprint::after,
+html[data-tema="sobrio"] .vic-lienzo::before,
+html[data-tema="sobrio"] .vic-lienzo::after { display: none !important; }
+
+/* --- Tipografia ---------------------------------------------------- */
+html[data-tema="sobrio"] .vic-h2 { font-family: var(--ve-display); font-weight: 800; letter-spacing: -.015em; color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-lead { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-eyebrow,
+html[data-tema="sobrio"] .vic-section--impacto .vic-eyebrow,
+html[data-tema="sobrio"] .vic-catalogo .vic-eyebrow { font-family: var(--ve-mono); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-hint, html[data-tema="sobrio"] .vic-muted { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-h2 em, html[data-tema="sobrio"] h1 em { font-style: normal; color: var(--ve-azul);
+  background-image: var(--ve-degradado); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* degradado azul→cian del cielo */
+
+/* --- Tarjetas: borde fino, sin sombra ------------------------------ */
+html[data-tema="sobrio"] .vic-card,
+html[data-tema="sobrio"] .vic-stat,
+html[data-tema="sobrio"] .vic-persona,
+html[data-tema="sobrio"] .vic-producto,
+html[data-tema="sobrio"] .vic-panel-claro,
+html[data-tema="sobrio"] .vic-paso {
+  background: var(--ve-blanco) !important; color: var(--ve-cuerpo);
+  border: 2px solid var(--ve-linea) !important; border-radius: var(--ve-radio); box-shadow: none !important;
+}
+html[data-tema="sobrio"] .vic-card--accent { border-top: 2px solid var(--ve-linea) !important; }
+html[data-tema="sobrio"] .vic-card--hoverable:hover,
+html[data-tema="sobrio"] .vic-persona:hover,
+html[data-tema="sobrio"] .vic-stat:hover { border-color: var(--ve-azul-claro) !important; box-shadow: var(--ve-sombra) !important; }
+html[data-tema="sobrio"] .vic-panel-claro h4 { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-section--impacto .vic-panel-claro li { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-stat__num { color: var(--ve-azul-profundo); font-weight: 800; }
+html[data-tema="sobrio"] .vic-stat__label { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-persona__nom { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-persona__mas { color: var(--ve-azul); }
+
+/* Pasos del metodo: numero en circulo azul suave; el ultimo, azul solido */
+html[data-tema="sobrio"] .vic-paso__num { font-family: var(--ve-display); font-weight: 800; color: var(--ve-azul); background: var(--ve-azul-suave); border: 0; }
+html[data-tema="sobrio"] .vic-paso:last-child { border-color: var(--ve-azul) !important; }
+html[data-tema="sobrio"] .vic-paso:last-child .vic-paso__num { background: var(--ve-azul); color: #fff; }
+html[data-tema="sobrio"] .vic-paso h3 { color: var(--ve-texto); }
+
+/* Barras, dona y grafica de cortes: azul plano */
+html[data-tema="sobrio"] .vic-bar { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-bar__track { background: var(--ve-gris-fondo); box-shadow: inset 0 0 0 1px var(--ve-linea); }
+html[data-tema="sobrio"] .vic-bar__fill { background: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-bar__fill--alert { background: var(--ve-rojo); }
+html[data-tema="sobrio"] .vic-donut__hole { background: var(--ve-blanco); }
+html[data-tema="sobrio"] .vic-chart__fill { background: var(--ve-azul) !important; }
+html[data-tema="sobrio"] .vic-chart__valor { color: var(--ve-texto); background: transparent !important; font-family: var(--ve-mono); }
+html[data-tema="sobrio"] .vic-chart__carrera { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-chart__escuela, html[data-tema="sobrio"] .vic-chart__eje, html[data-tema="sobrio"] .vic-chart__etq { color: var(--ve-tenue); }
+
+/* Etiquetas */
+html[data-tema="sobrio"] .vic-tag, html[data-tema="sobrio"] .vic-pill { background: var(--ve-azul-suave); color: var(--ve-azul); border: 0; }
+
+/* --- Botones: solidos que se hunden -------------------------------- */
+html[data-tema="sobrio"] .vic-btn { font-family: var(--ve-display); font-weight: 700; border-radius: var(--ve-radio-chico); transition: translate .12s, box-shadow .12s, filter .2s; }
+html[data-tema="sobrio"] .vic-btn:hover { transform: none; }
+html[data-tema="sobrio"] .vic-btn--primary { background: var(--ve-azul); border-color: var(--ve-azul); color: #fff; box-shadow: 0 4px 0 var(--ve-azul-hundido); }
+html[data-tema="sobrio"] .vic-btn--primary:hover { background: var(--ve-azul); border-color: var(--ve-azul); filter: brightness(1.08); }
+html[data-tema="sobrio"] .vic-btn--primary:active { translate: 0 4px; box-shadow: 0 0 0 var(--ve-azul-hundido); }
+html[data-tema="sobrio"] .vic-btn--secondary,
+html[data-tema="sobrio"] .vic-btn--ghost { background: var(--ve-blanco); color: var(--ve-azul); border: 2px solid var(--ve-linea); box-shadow: 0 4px 0 var(--ve-linea); }
+html[data-tema="sobrio"] .vic-btn--secondary:hover,
+html[data-tema="sobrio"] .vic-btn--ghost:hover { background: var(--ve-gris-fondo); color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-btn--secondary:active,
+html[data-tema="sobrio"] .vic-btn--ghost:active { translate: 0 4px; box-shadow: 0 0 0 var(--ve-linea); }
+
+/* --- Cabecera y pie (los inyecta ui.js) ---------------------------- */
+html[data-tema="sobrio"] .vic-navbar { background: rgba(255,255,255,.94) !important; backdrop-filter: blur(10px); border-bottom: 2px solid var(--ve-linea); box-shadow: none; }
+html[data-tema="sobrio"] .vic-navbar__links a,
+html[data-tema="sobrio"] .vic-nav-item__label { color: var(--ve-cuerpo); font-weight: 600; }
+html[data-tema="sobrio"] .vic-navbar__links a:hover { color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-nav-panel { background: var(--ve-blanco) !important; border: 2px solid var(--ve-linea); box-shadow: var(--ve-sombra-alta); }
+html[data-tema="sobrio"] .vic-nav-lista__tit { color: var(--ve-texto); }
+html[data-tema="sobrio"] .vic-nav-lista__desc { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-footer { background: var(--ve-azul-profundo) !important; }
+
+/* --- Formularios --------------------------------------------------- */
+html[data-tema="sobrio"] input, html[data-tema="sobrio"] select, html[data-tema="sobrio"] textarea { border: 2px solid var(--ve-linea); border-radius: 12px; background: var(--ve-blanco); color: var(--ve-texto); }
+html[data-tema="sobrio"] input:focus, html[data-tema="sobrio"] select:focus, html[data-tema="sobrio"] textarea:focus { outline: none; border-color: var(--ve-azul); box-shadow: var(--ve-anillo); }
+
+/* --- Texto que era blanco "fijo" en las secciones oscuras ----------- */
+/* Las secciones guinda del sitio pintan muchos textos en blanco a mano.
+   Ahora esas secciones son claras: todo su texto pasa a los grises de cuerpo,
+   salvo botones, insignias y monogramas, que conservan su color. */
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"])
+  :is(p, span, div, blockquote, figcaption, li, em, small, label):not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma, .vic-tag, .vic-pill) { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"])
+  :is(h3, h4, strong, b, .vic-testimonio__nombre):not(.vic-btn *) { color: var(--ve-texto); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) blockquote em { color: var(--ve-azul); font-style: normal; }
+
+/* Tarjeta de vidrio del hero (diagnostico) y testimonios → tarjeta blanca */
+html[data-tema="sobrio"] .vic-glass,
+html[data-tema="sobrio"] .vic-testimonio {
+  background: var(--ve-blanco) !important; border: 1px solid var(--ve-linea) !important; box-shadow: var(--ve-sombra-alta) !important; backdrop-filter: none;
+}
+html[data-tema="sobrio"] .vic-glass [class*="tutor"], html[data-tema="sobrio"] .vic-glass > div:last-child { background: var(--ve-gris-fondo) !important; }
+html[data-tema="sobrio"] .vic-social__cita, html[data-tema="sobrio"] blockquote { border-left-color: var(--ve-azul) !important; }
+html[data-tema="sobrio"] .vic-rail__btn { background: var(--ve-blanco); border: 2px solid var(--ve-linea); color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-rail__dot { background: var(--ve-linea-fuerte); }
+html[data-tema="sobrio"] .vic-rail__dot.is-on { background: var(--ve-azul); }
+
+/* Logo: el sitio usa la version para fondo oscuro (texto blanco). Sobre blanco
+   se cambia por la oficial para fondo claro. Copia brand/victoriaedu_logo_light.svg
+   a assets/brand/ (la ruta es relativa a esta hoja). */
+html[data-tema="sobrio"] .vic-navbar__logo img { content: url("../brand/victoriaedu_logo_light.svg"); }
+
+/* Colores blancos escritos en linea en el HTML (style="color:#fff"): solo !important los vence */
+html[data-tema="sobrio"] section [style*="color:#fff"]:not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma),
+html[data-tema="sobrio"] section [style*="color: #fff"]:not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma),
+html[data-tema="sobrio"] section [style*="color:rgba(255,255,255"]:not(.vic-btn, .vic-btn *, .vic-badge, .vic-monograma) { color: var(--ve-texto) !important; }
+html[data-tema="sobrio"] section [style*="color:rgba(255,255,255"] { color: var(--ve-tenue) !important; }
+html[data-tema="sobrio"] .vic-social__enc h3, html[data-tema="sobrio"] .vic-social__enc p { color: var(--ve-azul-profundo) !important; }
+html[data-tema="sobrio"] .vic-social__enc p { color: var(--ve-cuerpo) !important; }
+/* Resplandores y degradados decorativos de las secciones que eran oscuras */
+html[data-tema="sobrio"] .vic-social::before, html[data-tema="sobrio"] .vic-social::after,
+html[data-tema="sobrio"] .vic-section--impacto::before, html[data-tema="sobrio"] .vic-section--impacto::after { display: none !important; }
+
+/* --- Cielo claro (hibrido 2026-12-03): detalles del spot en version de dia --- */
+/* Tarjeta protagonista (diagnostico) con canto de luz azul→cian y halo azul */
+html[data-tema="sobrio"] .vic-glass { box-shadow: var(--ve-halo) !important; }
+html[data-tema="sobrio"] .vic-glass { position: relative; isolation: isolate; }
+html[data-tema="sobrio"] .vic-glass::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none; z-index: 1;
+  background: conic-gradient(from var(--ve-giro), rgba(44,77,157,.85), rgba(62,123,239,.25) 25%, rgba(88,169,192,.9) 50%, rgba(62,123,239,.25) 75%, rgba(44,77,157,.85));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: ve-canto 9s linear infinite; }
+/* Barras de progreso con el degradado */
+html[data-tema="sobrio"] .vic-bar__fill:not(.vic-bar__fill--alert) { background: linear-gradient(90deg, var(--ve-azul), #3E7BEF 60%, var(--ve-cian)) !important; }
+/* Pie: noche con estrellas (agrega <canvas class="ve-estrellas"> como primer hijo del pie si se quiere titilar) */
+html[data-tema="sobrio"] .vic-footer { background: radial-gradient(90% 140% at 80% 0%, #1B3266, var(--ve-azul-profundo) 45%, #0B1736) !important; }
+html[data-tema="sobrio"] .vic-footer { position: relative; isolation: isolate; overflow: hidden; }
+html[data-tema="sobrio"] .vic-footer .ve-estrellas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* =====================================================================
+   AJUSTES DE ESTE SITIO — NO VIENEN EN LA SKILL
+   ---------------------------------------------------------------------
+   Todo lo de arriba es la capa tal cual la entrega la skill victoriaedu-web.
+   De aqui para abajo van los remiendos que pidio ESTE sitio al pasarlo
+   completo: migracion.md avisaba que tienda, /platica, /ipn y /aciertos-ipn
+   no se habian probado, y en efecto cada una traia su propio bloque oscuro
+   con texto blanco que la capa no conocia.
+
+   Si algun dia la skill se actualiza, se vuelve a copiar victoria-sobrio.css
+   y se pega este bloque al final otra vez. Vale la pena subirlo a la skill.
+   Revisado en Chromium a 1280 y 375 px el 2026-12-03.
+   ===================================================================== */
+
+/* --- 1. Cabecera ---------------------------------------------------- */
+/* El boton azul del menu: la regla de los enlaces de la barra le ganaba al
+   color del boton y el texto salia gris sobre azul. */
+html[data-tema="sobrio"] .vic-navbar__links a.vic-btn--primary { color: #fff; }
+/* La hamburguesa (solo en celular) era blanca sobre la barra, ahora blanca. */
+html[data-tema="sobrio"] .vic-navbar__toggle { color: var(--ve-azul); border-color: var(--ve-linea-fuerte); }
+
+/* --- 2. Tienda: catalogo y tarjeta de producto ---------------------- */
+/* El catalogo era una seccion noche con resplandores y las tarjetas eran de
+   cristal sobre ese oscuro. Pasan a seccion clara + tarjeta blanca. */
+html[data-tema="sobrio"] .vic-catalogo::before { display: none !important; }
+html[data-tema="sobrio"] .vic-catalogo h2,
+html[data-tema="sobrio"] .vic-catalogo h3 { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-catalogo .vic-eyebrow { color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-catalogo > .vic-container > p { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-producto--horizontal {
+  background: var(--ve-blanco); border: 2px solid var(--ve-linea);
+  box-shadow: var(--ve-sombra-alta); backdrop-filter: none; -webkit-backdrop-filter: none;
+  color: var(--ve-cuerpo);
+}
+html[data-tema="sobrio"] .vic-producto--horizontal h3,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio__num,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__link { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__meta,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio__nota,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio__lista,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-lista-check li,
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-precio--proximo .vic-precio__num { color: var(--ve-cuerpo); }
+/* La palomita volvia al cian porque el verde no se veia sobre oscuro; sobre
+   blanco el verde institucional si se lee. */
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-lista-check li::before { color: var(--ve-verde); }
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__pie { border-top-color: var(--ve-linea); }
+html[data-tema="sobrio"] .vic-producto--horizontal .vic-producto__img { background: var(--ve-gris-fondo); }
+
+/* --- 3. /aciertos-ipn: la caja del puntaje -------------------------- */
+html[data-tema="sobrio"] .vic-puntaje { background: var(--ve-gris-fondo); border: 2px solid var(--ve-linea); }
+html[data-tema="sobrio"] .vic-puntaje__campo label { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-puntaje__entrada { background: var(--ve-blanco); border-color: var(--ve-linea-fuerte); }
+html[data-tema="sobrio"] .vic-puntaje__entrada:focus-within { background: var(--ve-blanco); border-color: var(--ve-azul); }
+html[data-tema="sobrio"] .vic-puntaje__entrada input { color: var(--ve-texto); }
+
+/* --- 4. Blog: la llamada del final del articulo --------------------- */
+html[data-tema="sobrio"] .vic-cta-articulo {
+  background: var(--ve-gris-fondo); border: 2px solid var(--ve-linea); color: var(--ve-cuerpo);
+}
+html[data-tema="sobrio"] .vic-cta-articulo h3 { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .vic-cta-articulo p { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .vic-cta-articulo__pie { color: var(--ve-tenue); }
+
+/* --- 5. /platica: piezas propias de esa pagina ---------------------- */
+html[data-tema="sobrio"] .platica-fecha { background: var(--ve-gris-fondo); border-color: var(--ve-linea); }
+html[data-tema="sobrio"] .platica-fecha__eyebrow,
+html[data-tema="sobrio"] .platica-fecha__nota { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .platica-fecha__dia { color: var(--ve-texto); }
+html[data-tema="sobrio"] .platica-fecha__dia s { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .platica-fecha__hora { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .platica-rail-nav button {
+  background: var(--ve-blanco); border-color: var(--ve-linea-fuerte); color: var(--ve-azul);
+}
+html[data-tema="sobrio"] #careerList .career-option {
+  background: var(--ve-blanco); border-color: var(--ve-linea-fuerte); color: var(--ve-texto);
+}
+html[data-tema="sobrio"] #careerList .career-option:hover,
+html[data-tema="sobrio"] #careerList .career-option:focus-visible { background: var(--ve-azul-suave); border-color: var(--ve-azul); }
+html[data-tema="sobrio"] #careerList .career-option::after { color: var(--ve-azul); }
+
+/* --- 6. 404 --------------------------------------------------------- */
+/* La pagina entera era noche. El fondo (ejes, fragmentos y cuadricula) esta
+   dibujado con blancos al 16 %: sobre claro no se ve, asi que se apaga, igual
+   que la capa apaga el resto de la decoracion del estilo anterior. */
+html[data-tema="sobrio"] .v404-body { background: var(--ve-blanco); }
+html[data-tema="sobrio"] .v404 { background: var(--ve-blanco); }
+html[data-tema="sobrio"] .v404__fondo { display: none !important; }
+html[data-tema="sobrio"] .v404__eyebrow { color: var(--ve-azul); }
+html[data-tema="sobrio"] .v404__titulo { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .v404__desc { color: var(--ve-cuerpo); }
+html[data-tema="sobrio"] .v404__ayuda { color: var(--ve-azul); }
+html[data-tema="sobrio"] .v404__ayuda:hover { color: var(--ve-azul-profundo); }
+html[data-tema="sobrio"] .v404__panel { background-color: var(--ve-gris-fondo); }
+
+/* --- 7. Piezas .ve-* dentro de las secciones que eran oscuras -------- */
+/* La regla de "texto que era blanco" pinta TODOS los span/div/li de esas
+   secciones con el gris de cuerpo, y le gana por especificidad a las piezas
+   .ve-* (las tarjetas de Vico en el hero), que traen sus propios colores.
+   Por eso van colgadas de .ve-app: con esa clase de mas, ganan.
+   Medido en Chromium: sin esto, la insignia "En vivo" salia gris, no verde. */
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-app__titulo { color: var(--ve-texto); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-etiqueta { color: var(--ve-azul); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-etiqueta--vivo { color: var(--ve-verde); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-barra { color: var(--ve-texto); }
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .ve-app .ve-barra__num { color: var(--ve-tenue); }
+
+/* --- 8. Ultimos detalles encontrados revisando pagina por pagina ----- */
+/* Monograma del testimonio: era blanco translucido sobre la banda oscura. */
+html[data-tema="sobrio"] .vic-social .vic-monograma { background: var(--ve-azul); border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Ultimo paso del metodo (tienda, /ipn, simulacro): lleva el guinda escrito en
+   linea en el HTML, y a un style en linea solo lo vence !important. Queda del
+   azul solido, que es como la capa marca el ultimo paso. */
+html[data-tema="sobrio"] .vic-paso__num[style*="--vic-burdeos"] { background: var(--ve-azul) !important; color: #fff !important; }
+/* Chips de "lo que incluye" (simulacro). */
+html[data-tema="sobrio"] .vic-incluye__chip { background: var(--ve-azul); color: #fff; }
+html[data-tema="sobrio"] .vic-incluye__chip--ia { background: var(--ve-azul-profundo); }
+/* El chip vive en una seccion que era oscura y la regla general de esas
+   secciones le ganaba el color del texto. La clase repetida es a proposito:
+   es la forma mas corta de pesar mas sin amarrarse al HTML de alrededor. */
+html[data-tema="sobrio"] :is(.vic-section--impacto, .vic-social, section[style*="background"]) .vic-incluye__chip.vic-incluye__chip { color: #fff; }
+/* "de 140" junto al campo de aciertos. */
+html[data-tema="sobrio"] .vic-puntaje__entrada span { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .vic-puntaje__entrada input::placeholder { color: var(--ve-linea-fuerte); }
+/* El 404 gigante: era blanco calido sobre la pagina noche. Es decorativo
+   (aria-hidden) y conserva sus cortes en diagonal. */
+html[data-tema="sobrio"] .v404__num { color: var(--ve-azul); }
+
+/* --- 9. Alto automatico en las imagenes de las piezas .ve-* ---------- */
+/* ve.css les fija el ANCHO pero no el alto, asi que el height del HTML se
+   aplicaba tal cual y la ilustracion salia estirada. Con height:auto la
+   proporcion la manda el archivo, no el atributo. */
+html[data-tema="sobrio"] .ve-fila__arte img,
+html[data-tema="sobrio"] .ve-presenta__vico { height: auto; }
+
+/* --- 10. El desplegable que se salia por la derecha ------------------ */
+/* El panel simple (el de "IPN") nace pegado a la IZQUIERDA de su boton y mide
+   320 px, asi que al estar el boton en la mitad derecha de la barra se salia
+   de la pantalla: aunque esta oculto, un elemento absoluto si cuenta para el
+   ancho del documento, y eso daba scroll de lado (3 px ya antes de esta capa,
+   5 px con el borde de 2 px que pone). Anclado a la derecha de su boton, cabe.  */
+html[data-tema="sobrio"] .vic-nav-item:not(.vic-nav-item--mega) > .vic-nav-panel { left: auto; right: 0; }
+
+/* --- 11. Logo del pie ----------------------------------------------- */
+/* El pie monta el logo a color y sobre el azul de noche casi no se lee.
+   Es lo que dice trampas.md: en el pie, el logo que sea, en blanco. */
+html[data-tema="sobrio"] .vic-footer img[src*="victoriaedu_logo"] { filter: brightness(0) invert(1); }
+
+/* --- 12. El menu de celular ----------------------------------------- */
+/* Bajo 860 px, .vic-navbar__links deja de ser una fila y se vuelve un panel
+   que cae de la barra, con fondo #210A0F escrito a mano. La capa ya pintaba
+   sus enlaces en gris oscuro, asi que el menu quedaba gris sobre negro: no se
+   leia nada. El panel pasa a blanco, igual que la cabecera. */
+@media (max-width: 860px) {
+  html[data-tema="sobrio"] .vic-navbar__links {
+    background: var(--ve-blanco) !important;
+    border-bottom: 2px solid var(--ve-linea);
+  }
+  html[data-tema="sobrio"] .vic-navbar__links > a,
+  html[data-tema="sobrio"] .vic-nav-item__label { border-bottom-color: var(--ve-linea); }
+  html[data-tema="sobrio"] .vic-navbar__links > a[aria-current="page"] { color: var(--ve-azul); }
+}
+
+/* --- 13. Numeros que van DENTRO de la barra de la grafica ----------- */
+/* El sitio ya los pintaba en blanco con .vic-chart__valor--dentro, pero la
+   regla de la capa para .vic-chart__valor pesa mas y los dejaba en azul casi
+   negro sobre la barra azul. Los de fuera de la barra si van oscuros. */
+html[data-tema="sobrio"] .vic-chart__valor--dentro { color: #fff; }
+
+/* --- 14. Cabecera y pie de platica-standalone.html ------------------ */
+/* Ese archivo suelto (el que se manda por correo) no puede cargar ui.js, asi
+   que lleva su propia cabecera y pie minimos, definidos dentro de platica.html
+   y en noche. Con el estilo sobrio el resto de la pagina es blanca, asi que
+   la cabecera va blanca y el pie azul profundo, como el del sitio. */
+html[data-tema="sobrio"] .platica-chrome { background: var(--ve-blanco); border-bottom: 2px solid var(--ve-linea); }
+html[data-tema="sobrio"] .platica-chrome__logo img { filter: none; }
+html[data-tema="sobrio"] .platica-chrome__nota { color: var(--ve-tenue); }
+html[data-tema="sobrio"] .platica-foot { background: var(--ve-azul-profundo); border-top: 0; color: rgba(255,255,255,.62); }
+
 </style>
 <!--
   Embudo ÚNICO del ciclo IPN 2027. Todo el sitio manda aquí: el CTA del navbar,
@@ -3012,7 +3935,7 @@ img { max-width: 100%; }
 <header class="platica-chrome">
   <div class="vic-container platica-chrome__inner">
     <a class="platica-chrome__logo" href="#top" aria-label="VictoriaEDU">
-      <img src="data:image/png;base64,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" alt="VictoriaEDU">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjExOCA1MCA0NzQgNDU4IiB3aWR0aD0iNDc0IiBoZWlnaHQ9IjQ1OCI+CiAgPGRlZnM+PGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBpZD0iY2xpcFBhdGg2Ij4KICAgICAgPHBhdGggZD0iTSAwLDEzNTAgSCAxMDgwIFYgMCBIIDAgWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQyOS42NjYxMSwtMTI5Ny4xMzIxKSIgaWQ9InBhdGg2Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBpZD0iY2xpcFBhdGg4Ij4KICAgICAgPHBhdGggZD0iTSAwLDEzNTAgSCAxMDgwIFYgMCBIIDAgWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM2Ny42NjYxMSwtMTI5Ny4xMzIxKSIgaWQ9InBhdGg4Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBpZD0iY2xpcFBhdGgxMCI+CiAgICAgIDxwYXRoIGQ9Ik0gMCwxMzUwIEggMTA4MCBWIDAgSCAwIFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xNTQuMTY2MSwtMTI5Ny4xMzIxKSIgaWQ9InBhdGgxMCIvPgogICAgPC9jbGlwUGF0aD4KICAgIDwvZGVmcz4KICA8ZyBpZD0idmljdG9yaWFlZHUiPjxwYXRoIGlkPSJwYXRoMiIgZD0iTSAyMy45OTg1NzMsLTAuMDAxNDI2NTYgQyAyNi45NzUxMzYsLTcuODE3ODMyOCAzNi4zODUyOTIsLTMxLjU5NTE3NyAzOS41MTQxOTgsLTM5LjA4MzQ1OCBoIC01LjU1NDY4NyBsIC03LjM3MTA5NCwxOS41NDY4NzUgYyAtMS45MzM1OTQsNS4xNjc5NjkgLTMuOTE0MDYyLDEwLjUxMTcxODkgLTUuNDQ5MjE5LDE0LjU3ODEyNTIgaCAtMi4xNTYyNSBDIDE3LjUwNjM4NiwtOS4wMjQ4NjQxIDE1LjYzMTM4NiwtMTQuMzEwMDIgMTMuNzU2Mzg2LC0xOS40ODk3MDggTCA2LjY1NDgyMzQsLTM5LjA4MzQ1OCBIIDAuODc3NDc5NjkgQyAzLjk1OTUxMDksLTMxLjU5NTE3NyAxMy4wNDE1NDIsLTcuODE3ODMyOCAxNS45MDA5MTcsLTAuMDAxNDI2NTYgWiBtIDAsMCIgc3R5bGU9ImZpbGw6IzMxMGUxNztmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgYXJpYS1sYWJlbD0iViIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zMzMzMzMzLDAsMCwxLjMzMzMzMzMsMTQwLjIwODkzLDQ4Ni43MDg5MykiLz4KICAgIDxwYXRoIGlkPSJwYXRoMyIgZD0ibSAzLjgyMTczNTksLTQuOTM1MDIwMyBjIDAsMi4wMDM5MDYyIDAsMy40Njg3NSAtMC4wNDY4NzUsNC45MzM1OTM3NCBoIDMuNzAzMTI1IEMgNy40NDI4Mjk3LC0xLjQ2NjI3MDMgNy40NDI4Mjk3LC0yLjkzMTExNDEgNy40NDI4Mjk3LC00Ljg5OTg2NDEgViAtMjIuMTk2NzM5IGMgMCwtMi4xMjEwOTQgMCwtMy42NTYyNSAwLjAzNTE1NiwtNS4xNTYyNSBoIC0zLjcwMzEyNSBjIDAuMDQ2ODc1LDEuNSAwLjA0Njg3NSwzLjAzNTE1NiAwLjA0Njg3NSw1LjA4NTkzNyB6IE0gMjUuNzgyNjczLDAuNTM3NjM1OTQgYyA5LjE5OTIxOSwwIDEyLjMyODEyNSwtMi43MzA0Njg3NCAxMi4zMjgxMjUsLTEwLjUyMzQzNzU0IGwgLTMuNDY4NzUsLTAuMTA1NDY4NCBjIDAsNS42OTUzMTIyIC0xLjczNDM3NSw3LjI3NzM0MzQgLTguNzA3MDMxLDcuMjc3MzQzNCAtNi45NzI2NTYsMCAtOC45NDE0MDYsLTIuMDg1OTM3NSAtOC45NDE0MDYsLTEwLjY0MDYyNTQgdiAtMC40NTcwMzEgYyAwLC04LjI4NTE1NiAxLjk2ODc1LC0xMC42Mjg5MDYgOC45NDE0MDYsLTEwLjYyODkwNiA2Ljk3MjY1NiwwIDguNzA3MDMxLDEuNTcwMzEyIDguNzA3MDMxLDcuMjc3MzQ0IGwgMy40Njg3NSwtMC4xMTcxODggYyAwLC03Ljc4MTI1IC0zLjEyODkwNiwtMTAuNTIzNDM3IC0xMi4zMjgxMjUsLTEwLjUyMzQzNyAtOS4xNDA2MjUsMCAtMTIuNDQ1MzEyLDMuMTI4OTA2IC0xMi40NDUzMTIsMTMuNjA1NDY4IHYgMS4yMzA0NjkgYyAwLDEwLjQ4ODI4MTQgMy4zMDQ2ODcsMTMuNjA1NDY4OTQgMTIuNDQ1MzEyLDEzLjYwNTQ2ODk0IHogTSA1MS4xMjc0LC00LjkzNTAyMDMgYyAwLDIuMDAzOTA2MiAwLDMuNDY4NzUgLTAuMDM1MTYsNC45MzM1OTM3NCBoIDMuNzAzMTI1IEMgNTQuNzYwMjEzLC0xLjQ2NjI3MDMgNTQuNzYwMjEzLC0yLjkzMTExNDEgNTQuNzYwMjEzLC00Ljg5OTg2NDEgViAtMjQuMDgzNDU4IGggNC4xOTUzMTIgYyAxLjUzNTE1NiwwIDMuNzAzMTI1LDAgNi43ODUxNTYsMC4wMzUxNiB2IC0zLjMwNDY4NyBoIC0yNS41OTM3NSB2IDMuMzA0Njg3IGMgMy40Njg3NSwtMC4wMzUxNiA1LjI1LC0wLjAzNTE2IDYuNzg1MTU3LC0wLjAzNTE2IEggNTEuMTI3NCBaIG0gMjkuNTUxNzU4LDUuNDcyNjU2MjQgYyA5LjUyNzM0NCwwIDEyLjgzMjAzMSwtMy4xMTcxODc1NCAxMi44MzIwMzEsLTEzLjYwNTQ2ODk0IHYgLTEuMjMwNDY5IGMgMCwtMTAuNDc2NTYyIC0zLjMwNDY4NywtMTMuNjA1NDY4IC0xMi44MzIwMzEsLTEzLjYwNTQ2OCAtOS41MTU2MjUsMCAtMTIuODIwMzEzLDMuMTI4OTA2IC0xMi44MjAzMTMsMTMuNjA1NDY4IHYgMS4yMzA0NjkgYyAwLDEwLjQ4ODI4MTQgMy4zMDQ2ODgsMTMuNjA1NDY4OTQgMTIuODIwMzEzLDEzLjYwNTQ2ODk0IHogbSAwLC0zLjM1MTU2MjU0IGMgLTcuMTk1MzEzLDAgLTkuMTY0MDYzLC0yLjA4NTkzNzUgLTkuMTY0MDYzLC0xMC42NDA2MjU0IHYgLTAuNDU3MDMxIGMgMCwtOC4yODUxNTYgMS45Njg3NSwtMTAuNjI4OTA2IDkuMTY0MDYzLC0xMC42Mjg5MDYgNy4yMDcwMzEsMCA5LjE3NTc4MSwyLjA3NDIxOSA5LjE3NTc4MSwxMC42Mjg5MDYgdiAwLjQ1NzAzMSBjIDAsOC41NTQ2ODc5IC0xLjk2ODc1LDEwLjY0MDYyNTQgLTkuMTc1NzgxLDEwLjY0MDYyNTQgeiBtIDE4LjczODI4MSwtMi4xMjEwOTM3IGMgMCwyLjAwMzkwNjIgMCwzLjUwMzkwNjIgLTAuMDQ2ODcsNC45MzM1OTM3NCBoIDMuNzAzMTMxIGMgLTAuMDM1MiwtMS40Mjk2ODc1NCAtMC4wMzUyLC0yLjkyOTY4NzU0IC0wLjAzNTIsLTQuODk4NDM3NTQgdiAtNS43NzczNDM5IGggOC44NTkzOSBsIDMuMzUxNTYsNS41ODk4NDM5IGMgMC45OTYwOSwxLjY5OTIxODggMi4wMzkwNiwzLjQzMzU5MzggMyw1LjA4NTkzNzU0IGggNC41NDY4OCBjIC0xLjQ2NDg1LC0yLjIzODI4MTI0IC0yLjg0NzY2LC00LjQ2NDg0Mzc0IC00LjExMzI5LC02LjU1MDc4MTI0IC0xLjA0Mjk2LC0xLjY5OTIxODggLTEuOTY4NzUsLTMuMzE2NDA2MyAtMi44MjQyMSwtNC42OTkyMTkyIDQuNzQ2MDksLTAuODA4NTkzIDYuMjEwOTMsLTMuMzg2NzE4IDYuMjEwOTMsLTcuNzgxMjUgdiAtMC4xNTIzNDMgYyAwLC02LjA5Mzc1IC0yLjM1NTQ3LC04LjE2Nzk2OSAtOC45MDYyNSwtOC4xNjc5NjkgSCA5OS4zNzA1NjQgYyAwLjA0Njg3LDEuNDUzMTI1IDAuMDQ2ODcsMy4wMzUxNTYgMC4wNDY4Nyw1LjA4NTkzNyB6IE0gMTEzLjE2MzUzLC0yNC4xMTg2MTQgYyAzLjcwMzEzLDAgNS4xMzI4MiwxLjE0ODQzNyA1LjEzMjgyLDQuODg2NzE5IHYgMC4wODIwMyBjIDAsMy43MDMxMjUgLTEuNDI5NjksNS4yMDMxMjUgLTUuMTMyODIsNS4yMDMxMjUgaCAtMTAuMTI1IHYgLTEwLjE3MTg3NSB6IG0gMTQuODQ0NzMsMTkuMTgzNTkzNyBjIDAsMi4wMDM5MDYyIDAsMy40Njg3NSAtMC4wNDY5LDQuOTMzNTkzNzQgaCAzLjcwMzEzIGMgLTAuMDM1MiwtMS40NjQ4NDM3NCAtMC4wMzUyLC0yLjkyOTY4NzU0IC0wLjAzNTIsLTQuODk4NDM3NTQgViAtMjIuMTk2NzM5IGMgMCwtMi4xMjEwOTQgMCwtMy42NTYyNSAwLjAzNTIsLTUuMTU2MjUgaCAtMy43MDMxMyBjIDAuMDQ2OSwxLjUgMC4wNDY5LDMuMDM1MTU2IDAuMDQ2OSw1LjA4NTkzNyB6IG0gMTguOTE2OTksLTIyLjQxNzk2ODcgYyAtMi4wODU5NCw1LjQ2MDkzNyAtOC42NzE4NywyMi4xMTMyODEyIC0xMC44NjMyOCwyNy4zNTE1NjI0NCBoIDMuODkwNjMgbCAyLjQyNTc4LC02LjQzMzU5Mzc0IGggMTQuMzMyMDMgbCAyLjM1NTQ3LDYuNDMzNTkzNzQgaCA0LjA0Mjk3IEMgMTYwLjk1MjYsLTUuMjM5NzA3OCAxNTQuNTg5MzEsLTIxLjg5MjA1MiAxNTIuNTg1NDEsLTI3LjM1Mjk4OSBaIG0gLTEuODE2NCwxMy42NzU3ODEgYyAxLjM0NzY1LC0zLjYyMTA5NCAyLjc0MjE4LC03LjM1OTM3NSAzLjgyMDMxLC0xMC4yMTg3NSBoIDEuNSBjIDEuMDQyOTcsMi44NTkzNzUgMi4zNTU0Nyw2LjU1MDc4MSAzLjY1NjI1LDEwLjE3MTg3NSBsIDEuNTExNzIsNC4xMjUwMDAyIGggLTEyLjAyMzQ0IHogbSAwLDAiIHN0eWxlPSJmaWxsOiMzMTBlMTc7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGFyaWEtbGFiZWw9IklDVE9SSUEiIHRyYW5zZm9ybT0ibWF0cml4KDEuMzMzMzMzMywwLDAsMS4zMzMzMzMzLDE5NC4wODAxMyw0ODYuNzA4OTMpIi8+CiAgICA8cGF0aCBpZD0icGF0aDQiIGQ9Im0gNS40NDg3Njg4LC03LjA0NDM5NTMgYyAwLDIuODU5Mzc1IDAsNS4wMDM5MDYyIC0wLjA1ODU5NCw3LjA0Mjk2ODc0IEggMzQuNjc1MzMxIFYgLTQuNjc3MjA3OCBjIC00LjQwNjI1LDAuMDQ2ODc1IC0xMi41NTA3ODEsMC4wNDY4NzUgLTE4LjA1ODU5MywwLjA0Njg3NSBIIDEwLjYyODQ1NiBWIC0xNy42NzMzMDIgaCA2LjE2NDA2MyBjIDQuMzk0NTMxLDAgMTEuMjI2NTYyLDAgMTQuNTMxMjUsMC4wNTg1OSB2IC00LjY3NTc4MSBIIDEwLjYyODQ1NiB2IC0xMi4xNjQwNjMgaCA1Ljk4ODI4MiBjIDQuOTU3MDMxLDAgMTIuOTk2MDkzLDAgMTYuODUxNTYyLDAuMDQ2ODcgdiAtNC42NzU3ODEgSCA1LjM5MDE3NSBjIDAuMDU4NTk0LDIuMDk3NjU2IDAuMDU4NTk0LDQuMzQ3NjU2IDAuMDU4NTk0LDcuMjY1NjI1IHogTSA0Mi43NzAwNTgsLTcuMjY3MDUxNiBjIDAsMi45NzY1NjI1IDAsNS4xNzk2ODc1IC0wLjA1ODU5LDcuMjY1NjI1MDQgaCAxNS45NjA5MzggYyAxMy42MDU0NjgsMCAxOC4zMzk4NDMsLTQuMzQ3NjU2MjQgMTguMzM5ODQzLC0xOS4yMDcwMzE0NCB2IC0wLjY2Nzk2OSBjIDAsLTE0Ljg1OTM3NSAtNC43MzQzNzUsLTE5LjIwNzAzMSAtMTguMjgxMjUsLTE5LjIwNzAzMSBIIDQyLjcxMTQ2NCBjIDAuMDU4NTksMi4wOTc2NTYgMC4wNTg1OSw0LjM0NzY1NiAwLjA1ODU5LDcuMjY1NjI1IHogTSA1OC43MzA5OTUsLTM0LjQ1NDU1MiBjIDEwLjI0MjE4OCwwIDEzLjA0Mjk2OSwyLjkxNzk2OSAxMy4wNDI5NjksMTQuNTc4MTI1IHYgMC42Njc5NjkgYyAwLDExLjY3MTg3NTIgLTIuODAwNzgxLDE0LjU3ODEyNTIgLTEzLjEwMTU2MiwxNC41NzgxMjUyIEggNDcuOTQ5NzQ1IFYgLTM0LjQ1NDU1MiBaIG0gNjAuNjYyMTA1LC00LjYyODkwNiBoIC01LjI4NTE1IGMgMC4wNTg2LDIuMDk3NjU2IDAuMDU4Niw0LjUxMTcxOSAwLjA1ODYsNy4xNjAxNTYgdiAxNi4wNjY0MDcgYyAwLDkuMjQ2MDkzNCAtMi41ODk4NCwxMS44MzU5MzcyIC0xMiwxMS44MzU5MzcyIC05LjQxMDE1NCwwIC0xMS45OTk5OTgsLTIuNTg5ODQzOCAtMTEuOTk5OTk4LC0xMS44MzU5MzcyIFYgLTM5LjA4MzQ1OCBIIDg0LjkzOTk4IGMgMC4wNDY4NywxLjkzMzU5NCAwLjA0Njg3LDQuMjg5MDYzIDAuMDQ2ODcsNy4zODI4MTMgdiA0LjEyNSBjIDAsMy4wODIwMzEgLTAuMDQ2ODcsNi44Nzg5MDYgLTAuMDQ2ODcsMTIuMDQ2ODc1IDAsMTEuODM1OTM3MiA0LjQ1MzEyNSwxNi4zMDA3ODA5NCAxNy4yMjY1NiwxNi4zMDA3ODA5NCAxMi43NzM0NCwwIDE3LjIyNjU2LC00LjQ2NDg0Mzc0IDE3LjIyNjU2LC0xNi4zMDA3ODA5NCAwLC01LjE2Nzk2OSAtMC4wNTg2LC04Ljk2NDg0NCAtMC4wNTg2LC0xMi4wNDY4NzUgdiAtNC4yNDIxODggYyAwLC0zLjAyMzQzNyAwLC01LjM5MDYyNSAwLjA1ODYsLTcuMjY1NjI1IHogbSAwLDAiIHN0eWxlPSJmaWxsOiMyYzRkOWQ7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGFyaWEtbGFiZWw9IkVEVSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zMzMzMzMzLDAsMCwxLjMzMzMzMzMsNDEyLjM3NTYsNDg2LjcwODkzKSIvPgogICAgPHBhdGggaWQ9InBhdGg1IiBkPSJtIDAsMCAtMTYwLjc1LC0yNTguNzMgLTkyLjA1LDE0Ni44NTQgMjEuNTY2LDM3LjQzNSAxLjI0OSwwLjI4MiA2MS43NzUsLTk4LjE1NSBjIDAuNDM2LC0wLjkwMiAwLjE0NiwtMS41MjggLTAuMTc1LC0yLjM2NyAtMS40NjEsLTMuODIgLTYuNjgxLC05LjI4MSAtOC4yMjYsLTEzLjI2OSAtMC4yMDUsLTAuNTI5IC0wLjQ3MSwtMS4wMTIgLTAuNDE5LC0xLjYwOSBsIDExLjI3OCwtMjAuNzI3IEwgLTM1LjI1LDAgWiIgc3R5bGU9ImZpbGw6IzIyM2E3NDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zMzMzMzMzLDAsMCwtMS4zMzMzMzMzLDU3Mi44ODgxMyw3MC40OTA1MzMpIiBjbGlwLXBhdGg9InVybCgjY2xpcFBhdGg2KSIvPgogICAgPHBhdGggaWQ9InBhdGg3IiBkPSJtIDAsMCAtOTYuNzU1LC0xNTguODQ2IGMgLTAuOTcxLC0wLjAwNiAtMi4xOTMsMi40MDYgLTIuNzU2LDMuMjQyIC01LjExMiw3LjU5NSAtOS4zMTgsMTUuODQxIC0xNC43MjIsMjMuMjU5IGwgLTAuMTY0LDIuMDk1IEwgLTM0Ljc1LDAgWiIgc3R5bGU9ImZpbGw6IzJjNGQ5ZDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zMzMzMzMzLDAsMCwtMS4zMzMzMzMzLDQ5MC4yMjE0Nyw3MC40OTA1MzMpIiBjbGlwLXBhdGg9InVybCgjY2xpcFBhdGg4KSIvPgogICAgPHBhdGggaWQ9InBhdGg5IiBkPSJNIDAsMCAzNC41MSwtNTUuMjM3IDExLjc0NSwtOTUuNDA5IC01MC41LDAgWiIgc3R5bGU9ImZpbGw6IzJjNGQ5ZDtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgdHJhbnNmb3JtPSJtYXRyaXgoMS4zMzMzMzMzLDAsMCwtMS4zMzMzMzMzLDIwNS41NTQ4LDcwLjQ5MDUzMykiIGNsaXAtcGF0aD0idXJsKCNjbGlwUGF0aDEwKSIvPgogICAgPC9nPgo8L3N2Zz4K" alt="VictoriaEDU">
     </a>
     <span class="platica-chrome__nota">Plática gratis · Zoom</span>
   </div>

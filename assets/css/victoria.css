@@ -381,6 +381,21 @@ img { max-width: 100%; }
 /* El CTA se pinta dos veces: fuera del menú (escritorio) y dentro (móvil).
    Cada breakpoint muestra exactamente uno. */
 .vic-navbar__links .vic-navbar__cta { display: none; }
+/* Escritorio angosto (861–1000 px): es la banda donde la barra todavía va
+   desplegada y tiene que caber todo —cinco enlaces, "Iniciar sesión" y el CTA—.
+   Con el botón de entrar al campus se pasaba 2 px y aparecía scroll de lado.
+   Se aprieta el aire, que es lo que sobra, antes que esconder un botón.
+   Debajo de 860 px ya no aplica: ahí el menú se vuelve desplegable. */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .vic-navbar__inner { gap: 16px; padding-inline: 18px; }
+  .vic-navbar__links { gap: 14px; font-size: 14px; }
+  /* Un enlace de menú partido en dos renglones descuadra la barra entera:
+     que se apriete el aire, no las palabras. */
+  .vic-navbar__links > a,
+  .vic-navbar__links .vic-nav-item__label { white-space: nowrap; }
+  .vic-navbar__cta { padding-inline: 16px; }
+}
+
 /* 44px y no 42: es el único control de la navegación en móvil y se quedaba dos
    píxeles por debajo del mínimo táctil. La diferencia no se ve; fallarlo, sí. */
 .vic-navbar__toggle {

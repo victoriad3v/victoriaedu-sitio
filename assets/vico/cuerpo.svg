@@ -1,0 +1,214 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1200" height="2100" viewBox="200 0 240 420" fill="none" role="img" aria-labelledby="title description"><title id="title">Vico · avatar de cuerpo completo</title><desc id="description">Elemento vectorial independiente. Coordenadas compartidas con la composición de cuerpo completo.</desc>
+<defs>
+  <linearGradient id="azul-cuerpo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#073E7E" /><stop offset="1" stop-color="#033570" /></linearGradient>
+  <linearGradient id="azul-pluma" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#0076F1" /><stop offset="1" stop-color="#0059DB" /></linearGradient>
+  <linearGradient id="guinda" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B13D47" /><stop offset="1" stop-color="#9C303E" /></linearGradient>
+  <linearGradient id="oro" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#FFD64A" /><stop offset="1" stop-color="#FFC52C" /></linearGradient>
+  <radialGradient id="crema"><stop stop-color="#FFF3DD" /><stop offset="1" stop-color="#FFECD0" /></radialGradient>
+</defs>
+<g id="pluma_pantorrilla_exterior_izquierda" inkscape:groupmode="layer" inkscape:label="01 · pluma pantorrilla exterior izquierda" data-pivot-x="279" data-pivot-y="346">
+<path d="M275 343 C268 336 259 318 264 319 C276 316 283 341 282 353 C282 362 277 372 272 372 C263 370 252 363 255 357 C258 352 265 359 270 361 C260 354 248 340 251 335 C254 329 266 339 273 351 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_pantorrilla_exterior_derecha" inkscape:groupmode="layer" inkscape:label="02 · pluma pantorrilla exterior derecha" data-pivot-x="363" data-pivot-y="346">
+<g transform="translate(642 0) scale(-1 1)"><path d="M275 343 C268 336 259 318 264 319 C276 316 283 341 282 353 C282 362 277 372 272 372 C263 370 252 363 255 357 C258 352 265 359 270 361 C260 354 248 340 251 335 C254 329 266 339 273 351 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pluma_pantorrilla_turquesa_izquierda" inkscape:groupmode="layer" inkscape:label="03 · pluma pantorrilla turquesa izquierda" data-pivot-x="276" data-pivot-y="351">
+<path d="M273 370 C265 364 255 349 258 346 C261 342 268 351 271 357 C264 347 261 333 266 331 C272 328 277 346 276 358 C279 349 280 343 284 344 C288 347 281 365 276 371 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_pantorrilla_turquesa_derecha" inkscape:groupmode="layer" inkscape:label="04 · pluma pantorrilla turquesa derecha" data-pivot-x="366" data-pivot-y="351">
+<g transform="translate(642 0) scale(-1 1)"><path d="M273 370 C265 364 255 349 258 346 C261 342 268 351 271 357 C264 347 261 333 266 331 C272 328 277 346 276 358 C279 349 280 343 284 344 C288 347 281 365 276 371 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pierna_izquierda" inkscape:groupmode="layer" inkscape:label="05 · pierna izquierda" data-pivot-x="292" data-pivot-y="300">
+<path d="M280 278 C271 285 270 305 274 320 C270 330 268 346 271 368 C278 375 291 376 299 370 C303 353 315 339 307 324 C314 312 314 291 306 281 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pierna_derecha" inkscape:groupmode="layer" inkscape:label="06 · pierna derecha" data-pivot-x="350" data-pivot-y="300">
+<g transform="translate(642 0) scale(-1 1)"><path d="M280 278 C271 285 270 305 274 320 C270 330 268 346 271 368 C278 375 291 376 299 370 C303 353 315 339 307 324 C314 312 314 291 306 281 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="detalle_rodilla_izquierda" inkscape:groupmode="layer" inkscape:label="07 · detalle rodilla izquierda" data-pivot-x="291" data-pivot-y="325">
+<path d="M278 321 Q282 325 287 329 M302 320 Q300 325 296 329" fill="none" stroke="#063572" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="detalle_rodilla_derecha" inkscape:groupmode="layer" inkscape:label="08 · detalle rodilla derecha" data-pivot-x="351" data-pivot-y="325">
+<g transform="translate(642 0) scale(-1 1)"><path d="M278 321 Q282 325 287 329 M302 320 Q300 325 296 329" fill="none" stroke="#063572" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pie_izquierda" inkscape:groupmode="layer" inkscape:label="09 · pie izquierda" data-pivot-x="284" data-pivot-y="375">
+<path d="M272 370 C267 374 253 376 244 383 C238 388 233 396 235 400 C237 404 242 405 249 402 C250 406 261 407 270 403 C277 409 291 401 301 396 C309 392 306 381 299 371 C289 375 279 373 272 370 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pie_derecha" inkscape:groupmode="layer" inkscape:label="10 · pie derecha" data-pivot-x="358" data-pivot-y="375">
+<g transform="translate(642 0) scale(-1 1)"><path d="M272 370 C267 374 253 376 244 383 C238 388 233 396 235 400 C237 404 242 405 249 402 C250 406 261 407 270 403 C277 409 291 401 301 396 C309 392 306 381 299 371 C289 375 279 373 272 370 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="dedos_pie_izquierda" inkscape:groupmode="layer" inkscape:label="11 · dedos pie izquierda" data-pivot-x="268" data-pivot-y="390">
+<path d="M258 380 C247 386 246 394 249 401 M277 383 C268 389 267 398 271 402" fill="none" stroke="#051E45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="dedos_pie_derecha" inkscape:groupmode="layer" inkscape:label="12 · dedos pie derecha" data-pivot-x="374" data-pivot-y="390">
+<g transform="translate(642 0) scale(-1 1)"><path d="M258 380 C247 386 246 394 249 401 M277 383 C268 389 267 398 271 402" fill="none" stroke="#051E45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pluma_brazo_superior_izquierda" inkscape:groupmode="layer" inkscape:label="13 · pluma brazo superior izquierda" data-pivot-x="278" data-pivot-y="184">
+<path d="M285 178 C268 181 240 195 229 209 C219 221 234 219 248 212 C258 207 274 190 285 178 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_brazo_superior_derecha" inkscape:groupmode="layer" inkscape:label="14 · pluma brazo superior derecha" data-pivot-x="364" data-pivot-y="184">
+<g transform="translate(642 0) scale(-1 1)"><path d="M285 178 C268 181 240 195 229 209 C219 221 234 219 248 212 C258 207 274 190 285 178 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pluma_brazo_media_izquierda" inkscape:groupmode="layer" inkscape:label="15 · pluma brazo media izquierda" data-pivot-x="271" data-pivot-y="199">
+<path d="M277 189 C260 197 234 222 222 239 C214 251 220 253 231 247 C245 239 265 211 277 189 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_brazo_media_derecha" inkscape:groupmode="layer" inkscape:label="16 · pluma brazo media derecha" data-pivot-x="371" data-pivot-y="199">
+<g transform="translate(642 0) scale(-1 1)"><path d="M277 189 C260 197 234 222 222 239 C214 251 220 253 231 247 C245 239 265 211 277 189 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pluma_brazo_inferior_izquierda" inkscape:groupmode="layer" inkscape:label="17 · pluma brazo inferior izquierda" data-pivot-x="264" data-pivot-y="218">
+<path d="M266 209 C253 224 240 247 239 260 C238 273 246 270 255 259 C267 246 271 226 266 209 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_brazo_inferior_derecha" inkscape:groupmode="layer" inkscape:label="18 · pluma brazo inferior derecha" data-pivot-x="378" data-pivot-y="218">
+<g transform="translate(642 0) scale(-1 1)"><path d="M266 209 C253 224 240 247 239 260 C238 273 246 270 255 259 C267 246 271 226 266 209 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pluma_brazo_interior_izquierda" inkscape:groupmode="layer" inkscape:label="19 · pluma brazo interior izquierda" data-pivot-x="274" data-pivot-y="224">
+<path d="M280 215 C267 227 255 248 255 267 C254 281 258 283 265 272 C275 255 280 235 280 215 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_brazo_interior_derecha" inkscape:groupmode="layer" inkscape:label="20 · pluma brazo interior derecha" data-pivot-x="368" data-pivot-y="224">
+<g transform="translate(642 0) scale(-1 1)"><path d="M280 215 C267 227 255 248 255 267 C254 281 258 283 265 272 C275 255 280 235 280 215 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pluma_brazo_turquesa_superior_izquierda" inkscape:groupmode="layer" inkscape:label="21 · pluma brazo turquesa superior izquierda" data-pivot-x="267" data-pivot-y="200">
+<path d="M274 188 C265 195 248 214 240 230 C235 240 239 241 246 235 C258 222 268 201 274 188 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_brazo_turquesa_superior_derecha" inkscape:groupmode="layer" inkscape:label="22 · pluma brazo turquesa superior derecha" data-pivot-x="375" data-pivot-y="200">
+<g transform="translate(642 0) scale(-1 1)"><path d="M274 188 C265 195 248 214 240 230 C235 240 239 241 246 235 C258 222 268 201 274 188 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="pluma_brazo_turquesa_inferior_izquierda" inkscape:groupmode="layer" inkscape:label="23 · pluma brazo turquesa inferior izquierda" data-pivot-x="270" data-pivot-y="224">
+<path d="M274 213 C266 226 257 247 256 259 C256 269 260 269 265 260 C272 246 275 226 274 213 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="pluma_brazo_turquesa_inferior_derecha" inkscape:groupmode="layer" inkscape:label="24 · pluma brazo turquesa inferior derecha" data-pivot-x="372" data-pivot-y="224">
+<g transform="translate(642 0) scale(-1 1)"><path d="M274 213 C266 226 257 247 256 259 C256 269 260 269 265 260 C272 246 275 226 274 213 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="torso" inkscape:groupmode="layer" inkscape:label="25 · torso" data-pivot-x="321" data-pivot-y="204">
+<path d="M302 168 C289 170 278 176 276 190 C270 204 277 222 282 235 C292 244 347 244 360 235 C367 223 372 202 365 187 C361 176 345 170 339 168 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="cuello_pecho" inkscape:groupmode="layer" inkscape:label="26 · cuello pecho" data-pivot-x="321" data-pivot-y="182">
+<path d="M302 161 C307 182 295 187 296 209 C296 220 299 228 302 235 L340 235 C345 222 346 215 345 204 C345 187 335 180 340 161 Z" fill="url(#guinda)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="sombra_cuello" inkscape:groupmode="layer" inkscape:label="27 · sombra cuello" data-pivot-x="321" data-pivot-y="168">
+<path d="M302 162 C313 166 329 166 340 162 L338 177 C326 183 314 181 304 177 Z" fill="#8C2537" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="faldon_lateral_borde_izquierda" inkscape:groupmode="layer" inkscape:label="28 · faldon lateral borde izquierda" data-pivot-x="291" data-pivot-y="241">
+<path d="M283 237 L304 241 L289 294 Q275 292 263 284 L280 245 Z" fill="url(#oro)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="faldon_lateral_borde_derecha" inkscape:groupmode="layer" inkscape:label="29 · faldon lateral borde derecha" data-pivot-x="351" data-pivot-y="241">
+<g transform="translate(642 0) scale(-1 1)"><path d="M283 237 L304 241 L289 294 Q275 292 263 284 L280 245 Z" fill="url(#oro)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="faldon_lateral_guinda_izquierda" inkscape:groupmode="layer" inkscape:label="30 · faldon lateral guinda izquierda" data-pivot-x="289" data-pivot-y="245">
+<path d="M284 244 L298 246 L285 285 Q278 284 270 279 Z" fill="url(#guinda)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="faldon_lateral_guinda_derecha" inkscape:groupmode="layer" inkscape:label="31 · faldon lateral guinda derecha" data-pivot-x="353" data-pivot-y="245">
+<g transform="translate(642 0) scale(-1 1)"><path d="M284 244 L298 246 L285 285 Q278 284 270 279 Z" fill="url(#guinda)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="cinturon" inkscape:groupmode="layer" inkscape:label="32 · cinturon" data-pivot-x="321" data-pivot-y="238">
+<path d="M282 229 Q321 242 360 229 L360 241 Q321 254 282 241 Z" fill="url(#oro)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="cinturon_sombra" inkscape:groupmode="layer" inkscape:label="33 · cinturon sombra" data-pivot-x="321" data-pivot-y="243">
+<path d="M283 239 Q321 250 359 239 L359 243 Q321 254 283 243 Z" fill="#AB4634" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="faldon_central_borde" inkscape:groupmode="layer" inkscape:label="34 · faldon central borde" data-pivot-x="321" data-pivot-y="239">
+<path d="M299 235 Q321 238 341 235 L350 315 Q322 321 292 315 Z" fill="url(#oro)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="faldon_central_guinda" inkscape:groupmode="layer" inkscape:label="35 · faldon central guinda" data-pivot-x="321" data-pivot-y="240">
+<path d="M307 237 L334 237 L342 308 Q322 312 300 308 Z" fill="url(#guinda)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="greca_geometrica" inkscape:groupmode="layer" inkscape:label="36 · greca geometrica" data-pivot-x="321" data-pivot-y="297">
+<path d="M302 300 L313 301 L313 291 L327 291 L327 301 L340 300" fill="none" stroke="#FFCB36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="brazo_izquierda" inkscape:groupmode="layer" inkscape:label="37 · brazo izquierda" data-pivot-x="279" data-pivot-y="187">
+<path d="M284 178 C273 178 267 187 262 200 C255 217 246 231 237 245 C233 250 233 258 235 264 C239 271 248 270 253 264 C262 255 274 242 279 228 C284 219 284 213 282 201" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="brazo_derecha" inkscape:groupmode="layer" inkscape:label="38 · brazo derecha" data-pivot-x="363" data-pivot-y="187">
+<g transform="translate(642 0) scale(-1 1)"><path d="M284 178 C273 178 267 187 262 200 C255 217 246 231 237 245 C233 250 233 258 235 264 C239 271 248 270 253 264 C262 255 274 242 279 228 C284 219 284 213 282 201" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="mano_izquierda" inkscape:groupmode="layer" inkscape:label="39 · mano izquierda" data-pivot-x="240" data-pivot-y="264">
+<path d="M234 257 C231 260 226 263 223 267 C217 275 214 286 217 291 C218 295 221 297 223 294 C224 300 229 300 232 296 C235 300 240 295 240 289 C243 294 248 290 250 285 C254 279 256 272 253 264 L252 257 Z" fill="url(#azul-cuerpo)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><path d="M234 259 C231 261 226 263 223 267 C217 275 214 286 217 291 C218 295 221 297 223 294 C224 300 229 300 232 296 C235 300 240 295 240 289 C243 294 248 290 250 285 C254 279 256 272 253 264" fill="none" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="mano_derecha" inkscape:groupmode="layer" inkscape:label="40 · mano derecha" data-pivot-x="402" data-pivot-y="264">
+<g transform="translate(642 0) scale(-1 1)"><path d="M234 257 C231 260 226 263 223 267 C217 275 214 286 217 291 C218 295 221 297 223 294 C224 300 229 300 232 296 C235 300 240 295 240 289 C243 294 248 290 250 285 C254 279 256 272 253 264 L252 257 Z" fill="url(#azul-cuerpo)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><path d="M234 259 C231 261 226 263 223 267 C217 275 214 286 217 291 C218 295 221 297 223 294 C224 300 229 300 232 296 C235 300 240 295 240 289 C243 294 248 290 250 285 C254 279 256 272 253 264" fill="none" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="dedos_mano_izquierda" inkscape:groupmode="layer" inkscape:label="41 · dedos mano izquierda" data-pivot-x="230" data-pivot-y="284">
+<path d="M222 276 C218 284 219 290 222 294 M230 278 C225 287 225 294 230 296 M240 274 C239 280 235 286 240 289" fill="none" stroke="#051E45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="dedos_mano_derecha" inkscape:groupmode="layer" inkscape:label="42 · dedos mano derecha" data-pivot-x="412" data-pivot-y="284">
+<g transform="translate(642 0) scale(-1 1)"><path d="M222 276 C218 284 219 290 222 294 M230 278 C225 287 225 294 230 296 M240 274 C239 280 235 286 240 289" fill="none" stroke="#051E45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="cresta_exterior_izquierda" inkscape:groupmode="layer" inkscape:label="43 · cresta exterior izquierda" data-pivot-x="278" data-pivot-y="108">
+<path d="M279 116 C260 110 241 86 241 68 C240 54 254 62 265 72 C279 85 286 103 279 116 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="cresta_exterior_derecha" inkscape:groupmode="layer" inkscape:label="44 · cresta exterior derecha" data-pivot-x="364" data-pivot-y="108">
+<g transform="translate(642 0) scale(-1 1)"><path d="M279 116 C260 110 241 86 241 68 C240 54 254 62 265 72 C279 85 286 103 279 116 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="cresta_interior_izquierda" inkscape:groupmode="layer" inkscape:label="45 · cresta interior izquierda" data-pivot-x="301" data-pivot-y="92">
+<path d="M296 99 C280 89 264 66 267 44 C269 25 279 32 289 43 C301 56 307 76 305 92 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="cresta_interior_derecha" inkscape:groupmode="layer" inkscape:label="46 · cresta interior derecha" data-pivot-x="341" data-pivot-y="92">
+<g transform="translate(642 0) scale(-1 1)"><path d="M296 99 C280 89 264 66 267 44 C269 25 279 32 289 43 C301 56 307 76 305 92 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="cresta_central" inkscape:groupmode="layer" inkscape:label="47 · cresta central" data-pivot-x="321" data-pivot-y="83">
+<path d="M307 86 C299 74 298 61 301 47 C305 29 315 13 321 13 C329 14 339 31 342 48 C346 64 342 77 336 87 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="aleta_mejilla_superior_izquierda" inkscape:groupmode="layer" inkscape:label="48 · aleta mejilla superior izquierda" data-pivot-x="274" data-pivot-y="130">
+<path d="M276 118 C264 111 238 106 234 116 C231 124 246 137 261 138 L276 135 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="aleta_mejilla_superior_derecha" inkscape:groupmode="layer" inkscape:label="49 · aleta mejilla superior derecha" data-pivot-x="368" data-pivot-y="130">
+<g transform="translate(642 0) scale(-1 1)"><path d="M276 118 C264 111 238 106 234 116 C231 124 246 137 261 138 L276 135 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="aleta_mejilla_inferior_izquierda" inkscape:groupmode="layer" inkscape:label="50 · aleta mejilla inferior izquierda" data-pivot-x="275" data-pivot-y="143">
+<path d="M273 137 C261 133 241 134 237 141 C231 151 251 161 269 155 L281 149 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="aleta_mejilla_inferior_derecha" inkscape:groupmode="layer" inkscape:label="51 · aleta mejilla inferior derecha" data-pivot-x="367" data-pivot-y="143">
+<g transform="translate(642 0) scale(-1 1)"><path d="M273 137 C261 133 241 134 237 141 C231 151 251 161 269 155 L281 149 Z" fill="url(#azul-pluma)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="cabeza" inkscape:groupmode="layer" inkscape:label="52 · cabeza" data-pivot-x="321" data-pivot-y="135">
+<path d="M321 78 C292 77 272 94 269 121 C266 144 279 163 301 169 C313 172 329 172 341 168 C363 163 377 144 374 121 C371 94 351 78 321 78 Z" fill="url(#azul-cuerpo)" stroke="#051E45" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="rostro_crema" inkscape:groupmode="layer" inkscape:label="53 · rostro crema" data-pivot-x="321" data-pivot-y="132">
+<path d="M321 132 C324 132 326 131 326 127 L326 115 C326 103 332 94 343 95 C358 95 368 108 369 126 C371 145 357 160 341 165 C327 169 311 168 300 164 C283 158 273 144 274 129 C273 110 284 95 298 95 C312 94 317 104 317 115 L317 126 C317 131 318 132 321 132 Z" fill="url(#crema)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="mejilla_turquesa_superior_izquierda" inkscape:groupmode="layer" inkscape:label="54 · mejilla turquesa superior izquierda" data-pivot-x="274" data-pivot-y="135">
+<path d="M277 137 C270 137 256 131 254 127 C249 118 263 122 270 126 C278 131 282 136 277 137 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="mejilla_turquesa_superior_derecha" inkscape:groupmode="layer" inkscape:label="55 · mejilla turquesa superior derecha" data-pivot-x="368" data-pivot-y="135">
+<g transform="translate(642 0) scale(-1 1)"><path d="M277 137 C270 137 256 131 254 127 C249 118 263 122 270 126 C278 131 282 136 277 137 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="mejilla_turquesa_inferior_izquierda" inkscape:groupmode="layer" inkscape:label="56 · mejilla turquesa inferior izquierda" data-pivot-x="273" data-pivot-y="143">
+<path d="M276 140 C269 138 255 139 254 143 C252 149 269 150 276 146 C280 144 281 141 276 140 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="mejilla_turquesa_inferior_derecha" inkscape:groupmode="layer" inkscape:label="57 · mejilla turquesa inferior derecha" data-pivot-x="369" data-pivot-y="143">
+<g transform="translate(642 0) scale(-1 1)"><path d="M276 140 C269 138 255 139 254 143 C252 149 269 150 276 146 C280 144 281 141 276 140 Z" fill="#19D3D8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="ojo_blanco_izquierda" inkscape:groupmode="layer" inkscape:label="58 · ojo blanco izquierda" data-pivot-x="296" data-pivot-y="124">
+<ellipse cx="296" cy="124" rx="10" ry="13" fill="#FFFCF2" />
+</g>
+<g id="ojo_blanco_derecha" inkscape:groupmode="layer" inkscape:label="59 · ojo blanco derecha" data-pivot-x="346" data-pivot-y="124">
+<g transform="translate(642 0) scale(-1 1)"><ellipse cx="296" cy="124" rx="10" ry="13" fill="#FFFCF2" /></g>
+</g>
+<g id="pupila_izquierda" inkscape:groupmode="layer" inkscape:label="60 · pupila izquierda" data-pivot-x="297" data-pivot-y="124">
+<ellipse cx="297" cy="124" rx="6.6" ry="11.5" fill="#051E45" />
+</g>
+<g id="pupila_derecha" inkscape:groupmode="layer" inkscape:label="61 · pupila derecha" data-pivot-x="345" data-pivot-y="124">
+<g transform="translate(642 0) scale(-1 1)"><ellipse cx="297" cy="124" rx="6.6" ry="11.5" fill="#051E45" /></g>
+</g>
+<g id="parpado_izquierda" inkscape:groupmode="layer" inkscape:label="62 · parpado izquierda" data-pivot-x="296" data-pivot-y="116">
+<path d="M286 117 C290 110 300 111 305 117" fill="none" stroke="#051E45" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="parpado_derecha" inkscape:groupmode="layer" inkscape:label="63 · parpado derecha" data-pivot-x="346" data-pivot-y="116">
+<g transform="translate(642 0) scale(-1 1)"><path d="M286 117 C290 110 300 111 305 117" fill="none" stroke="#051E45" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="ceja_izquierda" inkscape:groupmode="layer" inkscape:label="64 · ceja izquierda" data-pivot-x="295" data-pivot-y="106">
+<path d="M286 106 C290 101 298 102 303 106 C306 109 302 110 299 108 C294 106 291 106 286 107 Z" fill="#051E45" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="ceja_derecha" inkscape:groupmode="layer" inkscape:label="65 · ceja derecha" data-pivot-x="347" data-pivot-y="106">
+<g transform="translate(642 0) scale(-1 1)"><path d="M286 106 C290 101 298 102 303 106 C306 109 302 110 299 108 C294 106 291 106 286 107 Z" fill="#051E45" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="narina_izquierda" inkscape:groupmode="layer" inkscape:label="66 · narina izquierda" data-pivot-x="315" data-pivot-y="137">
+<path d="M314 135 C316 135 318 138 317 139 C316 140 313 137 313 136 Z" fill="#051E45" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="narina_derecha" inkscape:groupmode="layer" inkscape:label="67 · narina derecha" data-pivot-x="327" data-pivot-y="137">
+<g transform="translate(642 0) scale(-1 1)"><path d="M314 135 C316 135 318 138 317 139 C316 140 313 137 313 136 Z" fill="#051E45" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g>
+</g>
+<g id="sonrisa" inkscape:groupmode="layer" inkscape:label="68 · sonrisa" data-pivot-x="321" data-pivot-y="148">
+<path d="M303 145 C313 152 329 152 339 145" fill="none" stroke="#051E45" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</svg>
