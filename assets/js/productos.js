@@ -26,35 +26,33 @@
     }).join('') + '</ul>';
   }
 
-  /* Los productos que todavía no existen NO enseñan precio.
-     Antes salía el del catálogo rotulado "precio estimado", y un número puesto
-     en la mesa es un número que alguien va a recordar: si el curso abre a otro
-     precio, la conversación empieza con nosotros desdiciéndonos. Mejor decir
-     que no está definido, que además es verdad.
+  /* --- El pie de la tarjeta: aviso, no precio ------------------------------
+     NINGUNA tarjeta publica un número. El precio se dice dentro de la plática
+     informativa y solo ahí: es la razón por la que a alguien le conviene
+     apartar su lugar en vez de leer la página y marcharse. Un número impreso
+     aquí vacía la plática de contenido y, de paso, nos ata a una cifra que
+     todavía puede moverse.
 
      El precio sigue en CONFIG.CATALOGO —hace falta para ordenar y para el día
-     que abran—, simplemente no se publica hasta que el producto exista. */
-  /* Va por clases y no por estilos en línea a propósito: la misma tarjeta se
+     que el sitio vuelva a cobrar—, simplemente no se pinta.
+
+     Ocupa el mismo hueco que ocupaba el precio (.vic-precio) para que el pie
+     de las tarjetas siga alineado con los botones de al lado.
+
+     Va por clases y no por estilos en línea a propósito: la misma tarjeta se
      pinta sobre papel blanco y sobre cristal oscuro, y un color escrito en el
      atributo `style` gana a cualquier regla de tema. Con clases, el contexto
      manda. */
-  function precioHTML(p) {
+  function avisoDePrecioHTML(p) {
     if (p.estado !== 'disponible') {
       return '<div class="vic-precio vic-precio--proximo">' +
-        '<div class="vic-precio__num">Precio por definir</div>' +
-        '<div class="vic-precio__nota">Te avisamos al abrir</div>' +
+        '<div class="vic-precio__num">No disponible</div>' +
+        '<div class="vic-precio__nota">Te avisamos si vuelve a abrir</div>' +
       '</div>';
     }
-    /* El precio de lista solo se pinta si existe y es mayor: un tachado con el
-       mismo número —o peor, con uno menor— convierte el descuento en ruido. */
-    var hayLista = p.precioLista && p.precioLista > p.precio;
-    return '<div class="vic-precio">' +
-      (hayLista
-        ? '<div class="vic-precio__lista"><s>' + window.formatoMXN(p.precioLista) + '</s>' +
-            '<span class="vic-precio__ahorro">2x1</span></div>'
-        : '') +
-      '<div class="vic-precio__num">' + window.formatoMXN(p.precio) + '</div>' +
-      '<div class="vic-precio__nota">' + (hayLista ? 'los dos exámenes' : 'pago único') + '</div>' +
+    return '<div class="vic-precio vic-precio--platica">' +
+      '<div class="vic-precio__num">Precio en la plática</div>' +
+      '<div class="vic-precio__nota">Inscríbete a la sesión informativa gratuita</div>' +
     '</div>';
   }
 
@@ -81,20 +79,20 @@
       ? ' loading="eager" fetchpriority="high"'
       : ' loading="lazy" decoding="async"';
 
-    /* Un producto sin portada todavía (p. ej., ALV mientras el ilustrador la
-       entrega) NO debe salir con <img src=""> — eso pinta un roto. Devuelve un
+    /* Un producto sin portada (hoy, "Solo Matemáticas", que no se ofrece este
+       ciclo) NO debe salir con <img src=""> — eso pinta un roto. Devuelve un
        marco de marca con el nombre del paquete y el mismo aspect-ratio 16:9
-       para que la rejilla no salte cuando el archivo llegue. */
+       para que la rejilla no salte si algún día llega el archivo.
+
+       Todo el aspecto vive en .vic-producto__placeholder (victoria-marca.css),
+       NO en estilos en línea. Antes el color blanco iba escrito aquí, en el
+       atributo `style`, y el tema sobrio lo pisaba con la regla que convierte
+       cualquier `style="color:#fff"` en texto oscuro: el nombre acababa negro
+       sobre un degradado casi negro, ilegible. Es el mismo motivo por el que
+       el precio se pinta por clases. */
     if (!p.imagen) {
       return '<div class="vic-producto__placeholder" role="img" aria-label="' +
-        esc(p.imagenAlt || p.nombre) + '"' +
-        ' style="aspect-ratio:' + PORTADA_W + '/' + PORTADA_H + ';display:flex;' +
-          'align-items:center;justify-content:center;text-align:center;padding:24px;' +
-          'background:linear-gradient(135deg,var(--vic-azul-profundo,#223A74),var(--vic-burdeos,#310E17));' +
-          'color:#fff;font-family:var(--vic-font-display,inherit);font-weight:700;' +
-          'font-size:clamp(20px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em">' +
-        esc(p.nombre) +
-      '</div>';
+        esc(p.imagenAlt || p.nombre) + '">' + esc(p.nombre) + '</div>';
     }
 
     var img = '<img src="' + esc(p.imagen) + '" alt="' + esc(p.imagenAlt) + '"' +
@@ -145,8 +143,7 @@
       accion = disponible
         ? (p.pagina
             ? '<a class="vic-btn vic-btn--primary vic-btn--lg" href="' + esc(p.pagina) + '"' +
-                ' data-metrica="platica_clic" data-metrica-lugar="tienda">Apartar en la plática · ' +
-                esc(window.VicUI.precioCorto(p.id)) + '</a>'
+                ' data-metrica="platica_clic" data-metrica-lugar="tienda">Apartar en la plática</a>'
             : '<button class="vic-btn vic-btn--secondary vic-btn--lg" type="button" data-lista-espera="' +
                 esc(p.id) + '">Avísame cuando abra</button>')
         : '<button class="vic-btn vic-btn--secondary vic-btn--lg" type="button" data-lista-espera="' +
@@ -177,7 +174,7 @@
           '<h3 style="font-size:24px;margin:0 0 14px">' + esc(p.nombre) + '</h3>' +
           cuerpo +
           '<div class="vic-producto__pie">' +
-            precioHTML(p) +
+            avisoDePrecioHTML(p) +
             '<div class="vic-stack vic-producto__acciones">' + accion + '</div>' +
           '</div>' +
         '</div>' +
@@ -250,7 +247,7 @@
 
     var m = window.VicUI.modal(
       '<h3 style="font-size:24px;margin:0 0 8px">' + esc(p.nombre) + '</h3>' +
-      '<p style="font-size:15px;line-height:1.6;margin:0 0 22px;color:var(--vic-text-body)">Déjanos tu correo y eres de los primeros en enterarte cuando abra, con el precio de lanzamiento.</p>' +
+      '<p style="font-size:15px;line-height:1.6;margin:0 0 22px;color:var(--vic-text-body)">Déjanos tu correo y eres de los primeros en enterarte el día que vuelva a abrir.</p>' +
       formularioEsperaHTML(p),
       { titulo: p.nombre }
     );
@@ -276,10 +273,7 @@
       '<div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--vic-text-muted);margin-bottom:12px">Qué incluye</div>' +
       listaCheck(p.incluye || []) +
       '<hr class="vic-divider" style="margin:8px 0 22px">' +
-      '<div style="font-family:var(--vic-font-display);font-size:20px;font-weight:700;color:var(--vic-azul-profundo);margin-bottom:4px">' +
-        window.formatoMXN(p.precio) + ' <span style="font-family:var(--vic-font-body);font-size:14px;font-weight:400;color:var(--vic-text-muted)">precio estimado</span>' +
-      '</div>' +
-      '<p style="font-size:15px;line-height:1.6;margin:0 0 20px">Todavía no abre. Déjanos tu correo y te avisamos, con el precio de lanzamiento.</p>' +
+      '<p style="font-size:15px;line-height:1.6;margin:0 0 20px">No está abierto este ciclo. Déjanos tu correo y te avisamos en cuanto vuelva.</p>' +
       formularioEsperaHTML(p),
       { titulo: p.nombre, ancho: '620px' }
     );

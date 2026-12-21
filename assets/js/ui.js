@@ -60,13 +60,21 @@
       var disponible = p.estado === 'disponible';
       var destino = disponible && p.pagina ? p.pagina : 'tienda.html#' + p.slug;
       return '<a class="vic-mega__item" href="' + destino + '">' +
-        '<span class="vic-mega__img"><img src="' + escapar(p.ilustracion || p.imagen) + '" alt="" loading="lazy"></span>' +
+        /* Sin portada NO se pinta <img>: un src vacío apunta a la propia
+           página y el navegador dibuja el icono de imagen rota. El hueco se
+           queda con el fondo de .vic-mega__img, que ya reserva su 16:9. */
+        '<span class="vic-mega__img">' +
+          (p.ilustracion || p.imagen
+            ? '<img src="' + escapar(p.ilustracion || p.imagen) + '" alt="" loading="lazy">'
+            : '') +
+        '</span>' +
         '<span class="vic-mega__cuerpo">' +
           '<span class="vic-mega__tit">' + escapar(p.nombre) +
             '<span class="vic-badge ' + escapar(p.badge.clase) + '">' + escapar(p.badge.texto) + '</span>' +
           '</span>' +
           '<span class="vic-mega__desc">' + escapar(p.meta) + '</span>' +
-          '<span class="vic-mega__precio">' + (disponible ? window.formatoMXN(p.precio) : 'Déjanos tu correo') + '</span>' +
+          /* Aquí tampoco va un número: el precio se dice en la plática. */
+          '<span class="vic-mega__precio">' + (disponible ? 'Precio en la plática' : 'Déjanos tu correo') + '</span>' +
         '</span>' +
       '</a>';
     }).join('');
@@ -307,7 +315,7 @@
               '<a href="tienda.html">Todos los programas</a>' +
               '<a href="platica.html">Plática IPN 2027</a>' +
               '<a href="tienda.html#ruta-al-poli-2027">Ruta al Poli</a>' +
-              '<a href="tienda.html#solo-matematicas-2026">Matemáticas From Zero to Hero</a>' +
+              '<a href="tienda.html#alv-victoria-2027">ALV · A La Victoria</a>' +
               '<a href="aciertos-ipn.html">Aciertos para entrar al IPN</a>' +
               '<a href="convocatoria-ipn-segunda-vuelta.html">Convocatoria segunda vuelta</a>' +
               '<a href="blog.html">Blog: los temas del examen</a>' +
@@ -423,13 +431,12 @@
     return urlPlataforma(p.rutas.login, { origen: 'landing-login' }, p.ambientes.produccion.base);
   }
 
-  /* Precio sin " MXN", para etiquetas de botón. Sale del catálogo, nunca
-     escrito a mano: el precio del sitio tiene que coincidir EXACTO con el de
-     la plataforma o el backend rechaza el pago (INTEGRACION-PLATAFORMA.md, B4). */
-  function precioCorto(productoId) {
-    var p = window.getProducto(productoId);
-    return p ? '$' + Number(p.precio).toLocaleString('es-MX') : '';
-  }
+  /* Aquí vivía precioCorto(), que ponía la cifra en la etiqueta del botón de
+     la tienda. Se borró con el resto de los precios: el sitio ya no publica
+     ninguno, el precio se dice dentro de la plática informativa. Si algún día
+     el sitio vuelve a cobrar, el número sale de CONFIG.CATALOGO y tiene que
+     coincidir EXACTO con el de la plataforma o el backend rechaza el pago
+     (INTEGRACION-PLATAFORMA.md, B4). */
 
   /* El CTA de compra. Manda a la pantalla del paquete 2x1, que es donde vive
      el botón de pago (Mercado Pago Checkout Pro). Esa pantalla exige sesión:
@@ -998,7 +1005,6 @@
     urlLogin: urlLogin,
     ambientePlataforma: ambientePlataforma,
     plataformaAbierta: plataformaAbierta,
-    precioCorto: precioCorto,
     enlaceWhatsApp: enlaceWhatsApp,
     activarEnlacesWhatsApp: activarEnlacesWhatsApp,
     activarEnlacesPlataforma: activarEnlacesPlataforma,
