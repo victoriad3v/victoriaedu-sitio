@@ -79,10 +79,12 @@
       ? ' loading="eager" fetchpriority="high"'
       : ' loading="lazy" decoding="async"';
 
-    /* Un producto sin portada (hoy, "Solo Matemáticas", que no se ofrece este
-       ciclo) NO debe salir con <img src=""> — eso pinta un roto. Devuelve un
-       marco de marca con el nombre del paquete y el mismo aspect-ratio 16:9
-       para que la rejilla no salte si algún día llega el archivo.
+    /* Un producto sin portada NO debe salir con <img src=""> — eso pinta un
+       roto. Devuelve un marco de marca con el nombre del paquete y el mismo
+       aspect-ratio 16:9 para que la rejilla no salte cuando llegue el archivo.
+       Hoy no lo usa nadie —los tres productos tienen portada—, pero es la red
+       para el siguiente paquete que entre al catálogo antes que su
+       ilustración, que ya pasó con ALV.
 
        Todo el aspecto vive en .vic-producto__placeholder (victoria-marca.css),
        NO en estilos en línea. Antes el color blanco iba escrito aquí, en el

@@ -431,10 +431,11 @@ window.CONFIG = {
    pasa por `platica.html` (sesión gratuita por Zoom donde se explican los
    paquetes, se dicen los precios y se aparta la reserva). Por eso los dos
    paquetes abiertos tienen `pagina: 'platica.html'` y, en vez de un CTA de
-   "comprar", abren la invitación; "Solo Matemáticas" no se ofrece este ciclo
-   y va con `pagina: null`, así que su botón captura correo en vez de mandar a
-   una plática donde no se habla de él. El simulacro se dejó fuera del array a
-   propósito: la página
+   "comprar", abren la invitación. "Solo Matemáticas" conserva su `pagina`
+   pero está en 'proximamente', y productos.js solo usa `pagina` cuando el
+   producto está disponible: hoy su botón captura correo, y el día que se
+   reactive vuelve a mandar a la plática sin tocar nada más. El simulacro se
+   dejó fuera del array a propósito: la página
    `simulacro-ipn-2026.html` sigue en línea para enlaces viejos, pero ya no
    aparece en la tienda ni compite con el nuevo embudo.
 
@@ -445,11 +446,10 @@ window.CONFIG = {
    en una tarjeta, el embudo pierde su único motivo. Ver productos.js
    (`avisoDePrecioHTML`) y ui.js (mega panel), que es donde se pintaba antes.
 
-   Las portadas son 1920x1080 (16:9 exacto, el mismo que fija
-   .vic-producto__img). WebP es línea base en todos los navegadores vivos, así
-   que se sirve directo. "Solo Matemáticas" va con `imagen: null` porque no se
-   ofrece este ciclo: la tarjeta pinta el fondo de marca con el nombre, y así
-   no compite con las dos portadas de los paquetes que sí están abiertos.
+   Las portadas de los dos paquetes abiertos son 1920x1080 y la de "Solo
+   Matemáticas" 1672x941: las dos medidas son 16:9 exacto, el mismo que fija
+   .vic-producto__img, así que conviven sin recorte. WebP es línea base en
+   todos los navegadores vivos, así que se sirve directo.
    ========================================================================== */
 window.CATALOGO = [
   {
@@ -521,17 +521,20 @@ window.CATALOGO = [
     precio: 700,
     precioLista: null,
     moneda: 'MXN',
-    /* No se ofrece este ciclo. Se queda en el catálogo —y no se borra— para
-       que la tarjeta capture correo de quien lo busca: es la única señal de
-       demanda que tenemos para decidir si vuelve a abrir. */
+    /* No se ofrece este ciclo. Cambia SOLO el estado: la ficha, la portada y
+       la lista siguen siendo las de siempre, porque el día que vuelva a abrir
+       se reactiva con esta línea y nada más. Con 'proximamente', la tarjeta
+       se pinta apagada (papel gris, trama diagonal sobre la ilustración), no
+       enseña precio y el botón captura correo en vez de mandar a la plática:
+       es la única señal de demanda que hay para decidir si vuelve. */
     estado: 'proximamente',
     badge: { texto: 'No disponible', clase: 'vic-badge--neutral' },
-    meta: 'Cerrado este ciclo · Déjanos tu correo',
-    pagina: null,
-    imagen: null,
+    meta: 'Oct–dic 2026 · Sin preparación IPN',
+    pagina: 'platica.html',
+    imagen: 'assets/brand/programas/matematicas-ipn.webp',
     imagenAvif: null,
     imagenWebp: null,
-    imagenAlt: 'Portada del paquete Solo Matemáticas',
+    imagenAlt: 'Vico en pose de triunfo con el letrero Matemáticas From Zero to Hero',
     puntos: [
       'Aritmética → precálculo',
       'Clases en vivo fin de semana',
