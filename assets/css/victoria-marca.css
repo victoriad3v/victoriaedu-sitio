@@ -638,11 +638,11 @@
 }
 /* `contain` y no `cover` en esta variante. La columna es casi cuadrada y las
    portadas son 16:9 con el rótulo pegado al borde izquierdo: recortando al
-   centro, "Admisión al Poli 2027" se partía a media palabra y la tarjeta se
-   leía como una imagen mal cargada, no como un recorte. Entera se entiende, y
-   el panel de atrás hace de marco. En la rejilla de la portada (.vic-producto
-   normal) el hueco sí es 16:9 exacto, así que ahí `cover` no recorta nada y se
-   queda como estaba. */
+   centro, "Admisión al nivel superior 2027" se partía a media palabra y la
+   tarjeta se leía como una imagen mal cargada, no como un recorte. Entera se
+   entiende, y el panel de atrás hace de marco. En la rejilla de la portada
+   (.vic-producto normal) el hueco sí es 16:9 exacto, así que ahí `cover` no
+   recorta nada y se queda como estaba. */
 .vic-producto--horizontal .vic-producto__img img { object-fit: contain; }
 .vic-producto--horizontal .vic-producto__body { padding: 34px; }
 

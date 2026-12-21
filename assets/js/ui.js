@@ -314,7 +314,7 @@
             '<div class="vic-footer__links">' +
               '<a href="tienda.html">Todos los programas</a>' +
               '<a href="' + C.plataforma.platica + '">Plática IPN 2027</a>' +
-              '<a href="tienda.html#ruta-al-poli-2027">Ruta al Poli</a>' +
+              '<a href="tienda.html#ruta-2027">Ruta 2027 · Nivel superior</a>' +
               '<a href="tienda.html#alv-victoria-2027">ALV · A La Victoria</a>' +
               '<a href="aciertos-ipn.html">Aciertos para entrar al IPN</a>' +
               '<a href="convocatoria-ipn-segunda-vuelta.html">Convocatoria segunda vuelta</a>' +
