@@ -501,6 +501,30 @@
    borde superior a todo color pesaba de más. */
 .vic-producto--proximo .vic-producto__pie { border-top-color: var(--vic-border-subtle); }
 
+/* --- Portada que todavía no existe ----------------------------------------
+   El marco de marca que ocupa el hueco de la ilustración cuando un producto no
+   tiene archivo de portada. Llena el contenedor en los dos formatos: en la
+   rejilla .vic-producto__img ya fija su 16:9, y en el riel horizontal la
+   columna manda la altura.
+------------------------------------------------------------------------- */
+.vic-producto__placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--vic-azul-profundo), var(--vic-burdeos));
+  color: #fff;
+  font-family: var(--vic-font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+
 /* --- Precio ---------------------------------------------------------------
    Sale por clases, no por estilos en línea, porque la misma tarjeta se pinta
    sobre papel blanco y sobre cristal oscuro.
@@ -542,6 +566,15 @@
   color: #fff;
 }
 .vic-precio--proximo .vic-precio__num { font-size: 20px; color: var(--vic-text-muted); }
+
+/* El aviso que sustituyó al precio. Lleva texto, no una cifra, así que los
+   26px del display lo partirían en tres renglones y pesaría más que el botón
+   de al lado. Se baja a 17px y se conserva el azul: sigue siendo el ancla de
+   la mirada en el pie de la tarjeta, solo que ahora dice dónde se conoce el
+   precio en vez de cuál es. El color lo heredan las reglas de .vic-precio__num
+   —cristal oscuro y tema sobrio incluidos—, por eso aquí solo va el tamaño. */
+.vic-precio--platica .vic-precio__num { font-size: 17px; line-height: 1.25; }
+.vic-precio--platica .vic-precio__nota { max-width: 26ch; }
 
 .vic-producto__meta { font-size: 14px; color: var(--vic-text-muted); }
 
@@ -603,6 +636,14 @@
   min-height: 260px;
   background: rgba(0, 0, 0, .18);
 }
+/* `contain` y no `cover` en esta variante. La columna es casi cuadrada y las
+   portadas son 16:9 con el rótulo pegado al borde izquierdo: recortando al
+   centro, "Admisión al Poli 2027" se partía a media palabra y la tarjeta se
+   leía como una imagen mal cargada, no como un recorte. Entera se entiende, y
+   el panel de atrás hace de marco. En la rejilla de la portada (.vic-producto
+   normal) el hueco sí es 16:9 exacto, así que ahí `cover` no recorta nada y se
+   queda como estaba. */
+.vic-producto--horizontal .vic-producto__img img { object-fit: contain; }
 .vic-producto--horizontal .vic-producto__body { padding: 34px; }
 
 /* Texto sobre cristal: el sistema pinta títulos y precios en azul profundo,

@@ -8,7 +8,7 @@
 /* Versión del sitio. Se imprime en el pie, y ahí sirve para una cosa muy
    concreta: cuando alguien reporte "se ve raro", poder preguntarle qué versión
    trae y saber si está viendo caché vieja. Súbela cuando publiques. */
-window.VERSION_SITIO = '1.9.0';
+window.VERSION_SITIO = '1.10.0';
 
 window.CONFIG = {
   /* --- Mascota (Vico) ------------------------------------------------------
@@ -427,19 +427,29 @@ window.CONFIG = {
    estado: 'disponible' | 'proximamente' | 'agotado'
    Solo los 'disponible' se pueden comprar; el resto captura lista de espera.
 
-   TODO el catálogo manda a la plática: el embudo del ciclo IPN 2027 pasa por
-   `platica.html` (sesión gratuita por Zoom donde se explican los paquetes
-   y se apartan los $100 de reserva). Por eso los tres productos aquí tienen
-   `pagina: 'platica.html'` y, en vez de un CTA de "comprar", abren la
-   invitación. El simulacro se dejó fuera del array a propósito: la página
+   TODO lo que está abierto manda a la plática: el embudo del ciclo IPN 2027
+   pasa por `platica.html` (sesión gratuita por Zoom donde se explican los
+   paquetes, se dicen los precios y se aparta la reserva). Por eso los dos
+   paquetes abiertos tienen `pagina: 'platica.html'` y, en vez de un CTA de
+   "comprar", abren la invitación; "Solo Matemáticas" no se ofrece este ciclo
+   y va con `pagina: null`, así que su botón captura correo en vez de mandar a
+   una plática donde no se habla de él. El simulacro se dejó fuera del array a
+   propósito: la página
    `simulacro-ipn-2026.html` sigue en línea para enlaces viejos, pero ya no
    aparece en la tienda ni compite con el nuevo embudo.
 
-   Las ilustraciones son 1672x941 (16:9 exacto, el mismo que fija
+   PRECIOS: `precio` sigue aquí porque hace falta para ordenar y para el día
+   que se vuelva a cobrar desde el sitio, pero NO SE PUBLICA EN NINGÚN LADO.
+   El precio se conoce dentro de la plática informativa y solo ahí — es lo que
+   hace que la plática valga la pena asistir. Si vuelves a enseñar un número
+   en una tarjeta, el embudo pierde su único motivo. Ver productos.js
+   (`avisoDePrecioHTML`) y ui.js (mega panel), que es donde se pintaba antes.
+
+   Las portadas son 1920x1080 (16:9 exacto, el mismo que fija
    .vic-producto__img). WebP es línea base en todos los navegadores vivos, así
-   que se sirve directo. `alv-victoria.webp` todavía no existe —no hay portada
-   del paquete ALV— y por eso `imagen: null`: la tarjeta pinta el fondo de
-   marca sin imagen hasta que llegue el archivo final.
+   que se sirve directo. "Solo Matemáticas" va con `imagen: null` porque no se
+   ofrece este ciclo: la tarjeta pinta el fondo de marca con el nombre, y así
+   no compite con las dos portadas de los paquetes que sí están abiertos.
    ========================================================================== */
 window.CATALOGO = [
   {
@@ -452,17 +462,17 @@ window.CATALOGO = [
     moneda: 'MXN',
     estado: 'disponible',
     badge: { texto: 'Apartar en la plática', clase: 'vic-badge--solid' },
-    meta: 'Inicia 31 oct 2026 · Hasta el examen IPN 2027',
+    meta: 'Dos etapas · hasta el examen IPN 2027',
     pagina: 'platica.html',
-    imagen: 'assets/brand/programas/admision-ipn.webp',
+    imagen: 'assets/brand/programas/admision-al-poli-2027.webp',
     imagenAvif: null,
     imagenWebp: null,
-    imagenAlt: 'Vico frente al pórtico del IPN con el letrero #IPNdeCorazón y una curva ascendente',
+    imagenAlt: 'Admisión al Poli 2027 — Vico señala el camino al Politécnico sobre un fondo guinda',
     puntos: [
       'Matemáticas + preparación IPN 2027',
       'Clases en vivo sábado y domingo',
       'Vico y simulacros incluidos',
-      'Reserva tu lugar con $100',
+      'Apartas tu lugar en la plática',
     ],
     incluye: [
       'Etapa 1 — Matemáticas From Zero to Hero (oct–dic 2026): aritmética, álgebra, trigonometría, geometría y precálculo',
@@ -471,7 +481,7 @@ window.CATALOGO = [
       'Asesorías gratuitas entre semana por la tarde',
       'Acceso al campus Victoria EDU con actividades y apoyo con Vico',
       'Profesores: Brando, Emiliano y Óscar — ingenieros del IPN',
-      'Reservación con $100; liquidación antes del domingo 15 de noviembre de 2026',
+      'Precio, formas de pago y fechas de liquidación: se explican en la plática',
     ],
   },
   {
@@ -484,12 +494,12 @@ window.CATALOGO = [
     moneda: 'MXN',
     estado: 'disponible',
     badge: { texto: 'Hasta que te quedes', clase: 'vic-badge--warning' },
-    meta: 'Solo $1,499 más que Ruta al Poli',
+    meta: 'Ruta al Poli + garantía de permanencia',
     pagina: 'platica.html',
-    imagen: null,
+    imagen: 'assets/brand/programas/alv-a-la-victoria-2027.webp',
     imagenAvif: null,
     imagenWebp: null,
-    imagenAlt: 'Portada del paquete ALV · A La Victoria (en preparación)',
+    imagenAlt: 'ALV · A La Victoria — Vico avanza por el camino al IPN sobre un fondo azul profundo',
     puntos: [
       'Todo lo de Ruta al Poli',
       'Repites ambos cursos cada ciclo',
@@ -500,7 +510,7 @@ window.CATALOGO = [
       'Todo el contenido de Ruta al Poli',
       'Si no entras al IPN, repites ambos cursos cada ciclo hasta ingresar, sin costo adicional',
       'Mismo horario y mismos profesores: Brando, Emiliano y Óscar',
-      'Reservación con $100; liquidación antes del 15 de noviembre de 2026',
+      'Precio, formas de pago y fechas de liquidación: se explican en la plática',
     ],
   },
   {
@@ -511,14 +521,17 @@ window.CATALOGO = [
     precio: 700,
     precioLista: null,
     moneda: 'MXN',
-    estado: 'disponible',
-    badge: { texto: 'Regularización', clase: 'vic-badge--neutral' },
-    meta: 'Oct–dic 2026 · Sin preparación IPN',
-    pagina: 'platica.html',
-    imagen: 'assets/brand/programas/matematicas-ipn.webp',
+    /* No se ofrece este ciclo. Se queda en el catálogo —y no se borra— para
+       que la tarjeta capture correo de quien lo busca: es la única señal de
+       demanda que tenemos para decidir si vuelve a abrir. */
+    estado: 'proximamente',
+    badge: { texto: 'No disponible', clase: 'vic-badge--neutral' },
+    meta: 'Cerrado este ciclo · Déjanos tu correo',
+    pagina: null,
+    imagen: null,
     imagenAvif: null,
     imagenWebp: null,
-    imagenAlt: 'Vico en pose de triunfo con el letrero Matemáticas From Zero to Hero',
+    imagenAlt: 'Portada del paquete Solo Matemáticas',
     puntos: [
       'Aritmética → precálculo',
       'Clases en vivo fin de semana',
@@ -540,6 +553,9 @@ window.getProducto = function (id) {
   return window.CATALOGO.find(function (p) { return p.id === id; }) || null;
 };
 
+/* Hoy no lo llama nadie: el sitio dejó de publicar precios y el número se dice
+   dentro de la plática. Se conserva porque es el único formateador de moneda
+   del proyecto y el día que el sitio vuelva a cobrar hace falta igual. */
 window.formatoMXN = function (n) {
   return '$' + Number(n).toLocaleString('es-MX') + ' MXN';
 };
