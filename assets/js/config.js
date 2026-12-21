@@ -198,6 +198,23 @@ window.CONFIG = {
       },
     },
 
+    /* --- La plática ------------------------------------------------------
+       La plática del ciclo ya NO vive en este sitio: vive en el campus. Todo
+       CTA que invite a la plática —barra, hero, cierres de artículo, popup,
+       tarjetas del catálogo— manda aquí, y esta línea es el único sitio donde
+       se escribe para el código que genera enlaces.
+
+       Absoluta y SIEMPRE de producción, como el login y por el mismo motivo:
+       la resolución por hostname existe para que un preview no escriba en la
+       base real a través del examen o la compra. Un registro a la plática que
+       cayera en dev se perdería sin que nadie se enterara.
+
+       OJO: los <a> escritos a mano en el HTML llevan esta URL literal, para
+       que funcionen con JavaScript apagado y para que un buscador las siga.
+       Si la dirección cambia, hay que cambiarla aquí Y buscarla en los .html
+       (`grep -rn campus.victoriaedu.com.mx/platica`). */
+    platica: 'https://campus.victoriaedu.com.mx/platica',
+
     /* id_publico del examen gratis. Son 10 reactivos sacados de los dos
        simulacros de venta (6 de V1 y 4 de V2), sin timer. */
     examenGratis: 'PUB-IPN-2026-GRATIS',
@@ -463,7 +480,7 @@ window.CATALOGO = [
     estado: 'disponible',
     badge: { texto: 'Apartar en la plática', clase: 'vic-badge--solid' },
     meta: 'Dos etapas · hasta el examen IPN 2027',
-    pagina: 'platica.html',
+    pagina: window.CONFIG.plataforma.platica,
     imagen: 'assets/brand/programas/admision-al-poli-2027.webp',
     imagenAvif: null,
     imagenWebp: null,
@@ -495,7 +512,7 @@ window.CATALOGO = [
     estado: 'disponible',
     badge: { texto: 'Hasta que te quedes', clase: 'vic-badge--warning' },
     meta: 'Ruta al Poli + garantía de permanencia',
-    pagina: 'platica.html',
+    pagina: window.CONFIG.plataforma.platica,
     imagen: 'assets/brand/programas/alv-a-la-victoria-2027.webp',
     imagenAvif: null,
     imagenWebp: null,
@@ -530,7 +547,7 @@ window.CATALOGO = [
     estado: 'proximamente',
     badge: { texto: 'No disponible', clase: 'vic-badge--neutral' },
     meta: 'Oct–dic 2026 · Sin preparación IPN',
-    pagina: 'platica.html',
+    pagina: window.CONFIG.plataforma.platica,
     imagen: 'assets/brand/programas/matematicas-ipn.webp',
     imagenAvif: null,
     imagenWebp: null,

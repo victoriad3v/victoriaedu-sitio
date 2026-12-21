@@ -31,7 +31,7 @@
         { titulo: 'Blog: los temas del examen', href: 'blog.html', desc: 'Física, matemáticas y química, tema por tema' },
       ],
     },
-    { titulo: 'Plática gratis', href: 'platica.html' },
+    { titulo: 'Plática gratis', href: C.plataforma.platica },
     { titulo: 'Método', href: 'index.html#metodo' },
   ];
 
@@ -82,7 +82,7 @@
     return '<div class="vic-mega">' +
       '<div class="vic-mega__grid">' + tarjetas + '</div>' +
       '<div class="vic-mega__pie">' +
-        '<a href="platica.html">Ver la plática del ciclo IPN 2027 →</a>' +
+        '<a href="' + C.plataforma.platica + '">Ver la plática del ciclo IPN 2027 →</a>' +
         '<span>Todo se aparta en la plática gratuita por Zoom.</span>' +
       '</div>' +
     '</div>';
@@ -145,8 +145,8 @@
        que `activarEnlacesPlataforma()`, así que este CTA pasa por la misma
        puerta que los del HTML y respeta el cierre del ambiente. */
     var botones = {
-      platica:  '<a class="vic-btn vic-btn--primary vic-btn--md vic-navbar__cta" href="platica.html" data-metrica="platica_clic" data-metrica-lugar="navbar">Aparta tu lugar gratis</a>',
-      comprar:  '<a class="vic-btn vic-btn--primary vic-btn--md vic-navbar__cta" href="platica.html" data-metrica="platica_clic" data-metrica-lugar="navbar">Aparta tu lugar gratis</a>',
+      platica:  '<a class="vic-btn vic-btn--primary vic-btn--md vic-navbar__cta" href="' + C.plataforma.platica + '" data-metrica="platica_clic" data-metrica-lugar="navbar">Aparta tu lugar gratis</a>',
+      comprar:  '<a class="vic-btn vic-btn--primary vic-btn--md vic-navbar__cta" href="' + C.plataforma.platica + '" data-metrica="platica_clic" data-metrica-lugar="navbar">Aparta tu lugar gratis</a>',
       examen:   '<a class="vic-btn vic-btn--primary vic-btn--md vic-navbar__cta" data-plataforma="examen" data-metrica="examen_gratis_clic" data-metrica-lugar="navbar">Haz el examen gratis</a>',
       programas:'<a class="vic-btn vic-btn--secondary vic-btn--md vic-navbar__cta" href="tienda.html">Ver programas</a>',
       ninguno:  '',
@@ -313,7 +313,7 @@
             '<div class="vic-footer__title">Programas</div>' +
             '<div class="vic-footer__links">' +
               '<a href="tienda.html">Todos los programas</a>' +
-              '<a href="platica.html">Plática IPN 2027</a>' +
+              '<a href="' + C.plataforma.platica + '">Plática IPN 2027</a>' +
               '<a href="tienda.html#ruta-al-poli-2027">Ruta al Poli</a>' +
               '<a href="tienda.html#alv-victoria-2027">ALV · A La Victoria</a>' +
               '<a href="aciertos-ipn.html">Aciertos para entrar al IPN</a>' +
@@ -335,7 +335,6 @@
               '<a href="#">Aviso de privacidad</a>' +
               '<a href="#">Términos y condiciones</a>' +
               '<a href="#">Política de reembolso</a>' +
-              '<a href="admin.html">Panel interno</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
