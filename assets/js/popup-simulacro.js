@@ -71,7 +71,7 @@
           '<li>Preguntas en vivo con los profes</li>' +
         '</ul>' +
         '<div class="vic-popup__acciones">' +
-          '<a class="vic-btn vic-btn--primary vic-btn--lg" href="platica.html" data-metrica="platica_clic" data-metrica-lugar="popup">Aparta tu lugar gratis</a>' +
+          '<a class="vic-btn vic-btn--primary vic-btn--lg" href="' + window.CONFIG.plataforma.platica + '" data-metrica="platica_clic" data-metrica-lugar="popup">Aparta tu lugar gratis</a>' +
           '<button class="vic-btn vic-btn--ghost vic-btn--lg" type="button" data-seguir>Seguir leyendo</button>' +
         '</div>' +
         /* data-plataforma en vez del href a mano: así este enlace respeta el
